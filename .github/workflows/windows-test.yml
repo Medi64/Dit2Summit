@@ -1,0 +1,95 @@
+# Starts the published Windows package on a fresh Windows computer from GitHub.
+# It only shows whether the app starts. It does not test the key, the interface or the sound.
+name: Windows start test
+
+on: workflow_dispatch
+
+permissions: {}
+
+env:
+  TAG: v0.6.9
+  ZIP: Dit2Summit-0.6.9-windows-x64.zip
+  SUMS: SHA256SUMS.txt
+
+jobs:
+  # Shows whether GitHub hands out computers at all when the Windows jobs stay in the queue
+  queue:
+    name: Queue check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "GitHub has assigned a computer."
+
+  start:
+    name: Does the app start? (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Download the package from the release page
+        run: |
+          $base = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:TAG"
+          foreach ($file in $env:ZIP, $env:SUMS) {
+            Invoke-WebRequest "$base/$file" -OutFile $file -MaximumRetryCount 3 -RetryIntervalSec 5
+          }
+
+      - name: Compare the checksum
+        run: |
+          $line = Get-Content $env:SUMS | Where-Object { $_.Contains($env:ZIP) } | Select-Object -First 1
+          if (-not $line) { throw "No checksum found for $env:ZIP" }
+          $expected = ($line -split '\s+')[0]
+          $actual = (Get-FileHash $env:ZIP -Algorithm SHA256).Hash
+          if ($actual -ne $expected) { throw "Wrong checksum: $actual" }
+          "Checksum is correct: $actual"
+
+      - name: Extract the package
+        run: Expand-Archive $env:ZIP -DestinationPath app
+
+      - name: Start the app and take screenshots
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { "Screen size unchanged: $_" }
+          New-Item -ItemType Directory shots | Out-Null
+          function Save-Screen($name) {
+            $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $image = [System.Drawing.Bitmap]::new($b.Width, $b.Height)
+            $g = [System.Drawing.Graphics]::FromImage($image)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $image.Save((Join-Path $PWD "shots/$name.png"))
+          }
+
+          $exe = Get-ChildItem app -Recurse -Filter Dit2Summit.exe | Select-Object -First 1
+          if (-not $exe) { throw 'Dit2Summit.exe is missing in the package' }
+          $app = Start-Process $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
+          Start-Sleep 10
+          Save-Screen after-10-seconds
+          Start-Sleep 25
+          Save-Screen after-35-seconds
+
+          Get-CimInstance Win32_Process -Filter "Name = 'Dit2Summit.exe'" | Select-Object ProcessId, CommandLine | Format-List
+          $app.Refresh()
+          if ($app.HasExited) { throw "The app has quit, exit code $($app.ExitCode)" }
+          if ($app.MainWindowHandle -eq 0) { throw 'The app is running but shows no window' }
+          if (-not $app.Responding) { throw 'The app does not respond' }
+          $pages = Get-CimInstance Win32_Process -Filter "Name = 'Dit2Summit.exe'" | Where-Object CommandLine -Match '--type=renderer'
+          if (-not $pages) { throw 'The page inside the window is not running' }
+
+          $text = "The app started and was still running after 35 seconds. Window title: $($app.MainWindowTitle). Look at the screenshots to see whether the window looks right. Key, interface and sound were not tested."
+          $text
+          $text >> $env:GITHUB_STEP_SUMMARY
+          Stop-Process -Name Dit2Summit -Force
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-${{ matrix.os }}
+          path: shots
+          if-no-files-found: warn
+          retention-days: 30

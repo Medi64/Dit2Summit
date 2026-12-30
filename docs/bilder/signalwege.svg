@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Signalwege: Die Morsetaste geht an den Keyer im Pro Micro. Dieser erzeugt den Seitenton und meldet die Tasten über USB-MIDI an die App. Die App schickt Töne und Einstellungen zurück. Seitenton, Rufzeichen und Störungen gehen gemischt an den Kopfhörer.">
+<defs>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker>
+<marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+</defs>
+<rect width="1000" height="540" fill="#fff"/>
+<text x="40" y="42" font-size="24" font-weight="700" text-anchor="start" fill="#222">So spielen Taste, Interface und App zusammen</text>
+<rect x="330" y="76" width="350" height="400" rx="12" fill="#dbe7f3" stroke="#1e4b7a" stroke-width="2"/>
+<text x="505" y="108" font-size="18" font-weight="700" text-anchor="middle" fill="#1e4b7a">Interface (Pro Micro)</text>
+<rect x="800" y="76" width="170" height="400" rx="12" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/>
+<text x="885" y="108" font-size="18" font-weight="700" text-anchor="middle" fill="#222">Rechner</text>
+<rect x="30" y="130" width="170" height="76" rx="8" fill="#f9fafb" stroke="#555" stroke-width="1.5"/>
+<text x="115.0" y="165.0" font-size="17" font-weight="700" text-anchor="middle" fill="#222">Morsetaste</text>
+<text x="115.0" y="186.0" font-size="13" font-weight="400" text-anchor="middle" fill="#555">Paddle oder Straight Key</text>
+<rect x="30" y="376" width="170" height="76" rx="8" fill="#f9fafb" stroke="#555" stroke-width="1.5"/>
+<text x="115.0" y="411.0" font-size="17" font-weight="700" text-anchor="middle" fill="#222">Kopfhörer</text>
+<text x="115.0" y="432.0" font-size="13" font-weight="400" text-anchor="middle" fill="#555">alle Töne gemischt</text>
+<rect x="355" y="130" width="300" height="76" rx="8" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="505.0" y="165.0" font-size="17" font-weight="700" text-anchor="middle" fill="#222">Keyer</text>
+<text x="505.0" y="186.0" font-size="13" font-weight="400" text-anchor="middle" fill="#555">macht Punkte und Striche</text>
+<rect x="355" y="253" width="140" height="76" rx="8" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="425.0" y="288.0" font-size="17" font-weight="700" text-anchor="middle" fill="#222">Seitenton</text>
+<text x="425.0" y="309.0" font-size="13" font-weight="400" text-anchor="middle" fill="#555">deine Taste</text>
+<rect x="515" y="253" width="140" height="76" rx="8" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="585.0" y="288.0" font-size="17" font-weight="700" text-anchor="middle" fill="#222">Gegenstation</text>
+<text x="585.0" y="309.0" font-size="13" font-weight="400" text-anchor="middle" fill="#555">und Störungen</text>
+<rect x="355" y="376" width="300" height="76" rx="8" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="505.0" y="411.0" font-size="17" font-weight="700" text-anchor="middle" fill="#222">Mischung</text>
+<text x="505.0" y="432.0" font-size="13" font-weight="400" text-anchor="middle" fill="#555">Seitenton und Gegenstation</text>
+<rect x="815" y="130" width="140" height="322" rx="8" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="885.0" y="288.0" font-size="17" font-weight="700" text-anchor="middle" fill="#222">Dit2Summit</text>
+<text x="885.0" y="309.0" font-size="13" font-weight="400" text-anchor="middle" fill="#555">Übung, Auswertung</text>
+<path d="M200 168H352" fill="none" stroke="#1f5fbf" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#t)"/>
+<text x="265" y="156" font-size="14" font-weight="400" text-anchor="middle" fill="#1f5fbf">Pins 2 und 3</text>
+<path d="M425 206V250" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#s)"/>
+<path d="M425 329V373" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#s)"/>
+<path d="M585 329V373" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#s)"/>
+<path d="M355 414H203" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#s)"/>
+<rect x="258" y="401" width="60" height="26" fill="#fff" stroke="#15803d" stroke-width="3"/>
+<text x="288" y="419" font-size="14" font-weight="700" text-anchor="middle" fill="#222">1 kΩ</text>
+<text x="288" y="390" font-size="14" font-weight="400" text-anchor="middle" fill="#15803d">Pin 9</text>
+<rect x="235" y="408" width="8" height="12" fill="#fff"/><path d="M234 401V427M244 401V427" fill="none" stroke="#15803d" stroke-width="3.5"/><text x="251" y="409" font-size="13" font-weight="700" text-anchor="middle" fill="#222">+</text><text x="239" y="446" font-size="14" font-weight="700" text-anchor="middle" fill="#222">10 µF</text>
+<path d="M655 168H812" fill="none" stroke="#1f5fbf" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#t)"/>
+<text x="740" y="156" font-size="14" font-weight="400" text-anchor="middle" fill="#1f5fbf">Tasten</text>
+<path d="M815 291H658" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m)"/>
+<text x="740" y="279" font-size="14" font-weight="400" text-anchor="middle" fill="#7c3aed">Töne,</text>
+<text x="740" y="313" font-size="14" font-weight="400" text-anchor="middle" fill="#7c3aed">Einstellungen</text>
+<text x="740" y="230" font-size="15" font-weight="700" text-anchor="middle" fill="#555">USB-MIDI</text>
+<path d="M40 511H74" stroke="#1f5fbf" stroke-width="3.5"/>
+<text x="84" y="516" font-size="14" font-weight="400" text-anchor="start" fill="#555">Tastendruck</text>
+<path d="M200 511H234" stroke="#15803d" stroke-width="3.5"/>
+<text x="244" y="516" font-size="14" font-weight="400" text-anchor="start" fill="#555">Ton</text>
+<path d="M300 511H334" stroke="#7c3aed" stroke-width="3.5"/>
+<text x="344" y="516" font-size="14" font-weight="400" text-anchor="start" fill="#555">Befehle der App</text>
+</svg>

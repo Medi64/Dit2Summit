@@ -1,0 +1,13 @@
+{
+  "name": "cw-trainer",
+  "version": "0.6.9",
+  "private": true,
+  "license": "MIT",
+  "description": "CW-Trainer für SOTA und POTA",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "productName": "Dit2Summit",
+  "main": "electron/main.js"
+}

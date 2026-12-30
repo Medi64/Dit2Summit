@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The Morse key connects to an Arduino Pro Micro, which connects to the computer by USB. Wired headphones plug into either the Arduino or the computer.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="960" height="440" fill="#fff"/>
+<g fill="#f8fafc" stroke="#555" stroke-width="2">
+<rect x="30" y="50" width="220" height="160" rx="10"/><rect x="710" y="50" width="220" height="160" rx="10"/><rect x="370" y="300" width="220" height="76" rx="10"/><rect x="710" y="300" width="220" height="76" rx="10" stroke-dasharray="7 5"/>
+</g>
+<rect x="370" y="50" width="220" height="160" rx="10" fill="#1f4b7a"/>
+<g stroke="#1b7f45" fill="#1b7f45" stroke-width="6" stroke-linecap="round">
+<path d="M85 138H195"/><path d="M92 112L186 92"/><path d="M147 104L134 136H160z" stroke-width="2"/><path d="M98 111V124"/><rect x="78" y="88" width="34" height="14" rx="7" stroke-width="0"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="3"><rect x="432" y="82" width="96" height="50" rx="5"/><rect x="464" y="94" width="26" height="26" rx="2"/><rect x="520" y="97" width="18" height="20" rx="2" fill="#d5d9e0" stroke="#d5d9e0"/></g>
+<g fill="#fff"><circle cx="444" cy="90" r="2.5"/><circle cx="456" cy="90" r="2.5"/><circle cx="500" cy="90" r="2.5"/><circle cx="512" cy="90" r="2.5"/><circle cx="444" cy="124" r="2.5"/><circle cx="456" cy="124" r="2.5"/><circle cx="500" cy="124" r="2.5"/><circle cx="512" cy="124" r="2.5"/></g>
+<g fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="780" y="78" width="80" height="50" rx="4"/><path d="M766 138H874"/></g>
+<g fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M396 346V338a20 20 0 0 1 40 0V346"/></g><rect x="391" y="340" width="10" height="18" rx="4" fill="#333"/><rect x="431" y="340" width="10" height="18" rx="4" fill="#333"/>
+<g transform="translate(340 0)"><g fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"><path d="M396 346V338a20 20 0 0 1 40 0V346"/></g><rect x="391" y="340" width="10" height="18" rx="4" fill="#333"/><rect x="431" y="340" width="10" height="18" rx="4" fill="#333"/></g>
+<g font-size="20" font-weight="700" text-anchor="middle"><text x="140" y="172" fill="#222">Morse key</text><text x="480" y="172" fill="#fff">Arduino Pro Micro</text><text x="820" y="172" fill="#222">Computer</text><text x="512" y="334" fill="#222">Headphones</text><text x="852" y="334" fill="#222">Headphones</text><text x="650" y="345" fill="#222">or</text></g>
+<g font-size="15" text-anchor="middle"><text x="140" y="195" fill="#555">Paddle or straight key</text><text x="480" y="195" fill="#dfe8f2">The interface you build</text><text x="820" y="195" fill="#555">Dit2Summit app</text><text x="512" y="356" fill="#555">Recommended</text><text x="852" y="356" fill="#555">Also possible</text><text x="650" y="416" fill="#444">Use wired headphones. Bluetooth is not recommended, its delay is too long.</text>
+<text x="310" y="112" fill="#444">Keying</text><text x="650" y="112" fill="#444">USB</text><text x="492" y="262" fill="#444" text-anchor="start">Sound</text><text x="832" y="262" fill="#444" text-anchor="start">Sound</text></g>
+<g stroke="#444" stroke-width="3" fill="none"><path d="M254 130H364" marker-end="url(#a)"/><path d="M596 130H704" marker-start="url(#a)" marker-end="url(#a)"/><path d="M480 214V294" marker-end="url(#a)"/><path d="M820 214V294" stroke-dasharray="7 5" marker-end="url(#a)"/></g>
+</svg>

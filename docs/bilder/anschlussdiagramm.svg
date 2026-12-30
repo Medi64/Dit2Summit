@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Anschlussdiagramm: Tastenbuchse und Kopfhörerbuchse am Pro Micro">
+<rect width="960" height="660" fill="#fff"/>
+<text x="60" y="48" font-size="24" font-weight="700" fill="#222">Anschlüsse am Pro Micro</text>
+<text x="60" y="74" font-size="15" fill="#555">Ansicht von oben, USB-Buchse oben</text>
+<rect x="620" y="22" width="200" height="40" rx="6" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="720" y="47" font-size="15" text-anchor="middle" fill="#222">Rechner (USB-MIDI)</text>
+<path d="M720 62V96" fill="none" stroke="#6b7280" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="620" y="118" width="200" height="438" rx="8" fill="#1e4b7a"/>
+<rect x="683" y="94" width="74" height="42" rx="4" fill="#d1d5db" stroke="#6b7280"/><text x="720" y="120" font-size="14" text-anchor="middle" fill="#222">USB</text>
+<text x="720" y="338" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">Pro Micro</text><text x="720" y="358" font-size="13" text-anchor="middle" fill="#dbeafe">5 V/16 MHz</text>
+<path d="M300 218H632" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M300 286H632" fill="none" stroke="#1f5fbf" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M300 320H632" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M632 252H585V277A9 9 0 0 1 585 295V311A9 9 0 0 1 585 329V440H300" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M632 524H300" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M345 524V486H300" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="345" cy="524" r="6" fill="#15803d"/>
+<rect x="408" y="520" width="12" height="8" fill="#fff"/><path d="M406 506V542M422 506V542" fill="none" stroke="#15803d" stroke-width="4"/><text x="434" y="514" font-size="17" font-weight="700" text-anchor="middle" fill="#222">+</text><text x="414" y="498" font-size="15" font-weight="700" text-anchor="middle" fill="#222">10 µF</text>
+<text x="414" y="558" font-size="14" text-anchor="middle" fill="#555">Kondensator</text>
+<rect x="490" y="511" width="90" height="26" fill="#fff" stroke="#15803d" stroke-width="3"/><text x="535" y="529" font-size="15" font-weight="700" text-anchor="middle" fill="#222">1 kΩ</text>
+<text x="535" y="558" font-size="14" text-anchor="middle" fill="#555">Widerstand</text>
+<text x="320" y="210" font-size="14" fill="#222">Masse</text>
+<text x="320" y="278" font-size="14" fill="#1f5fbf">Punkt (dit) oder Straight Key</text>
+<text x="320" y="312" font-size="14" fill="#c2410c">Strich (dah)</text>
+<text x="320" y="432" font-size="14" fill="#222">Masse</text>
+<text x="592" y="514" font-size="14" fill="#15803d">Ton</text>
+<circle cx="636" cy="150" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="652" y="155" font-size="15" fill="#9fb6cf" font-weight="400">TXO</text>
+<circle cx="804" cy="150" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="155" font-size="15" text-anchor="end" fill="#9fb6cf">RAW</text>
+<circle cx="636" cy="184" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="652" y="189" font-size="15" fill="#9fb6cf" font-weight="400">RXI</text>
+<circle cx="804" cy="184" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="189" font-size="15" text-anchor="end" fill="#9fb6cf">GND</text>
+<circle cx="636" cy="218" r="8" fill="#222" stroke="#fff" stroke-width="2"/><text x="652" y="223" font-size="15" fill="#fff" font-weight="700">GND</text>
+<circle cx="804" cy="218" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="223" font-size="15" text-anchor="end" fill="#9fb6cf">RST</text>
+<circle cx="636" cy="252" r="8" fill="#222" stroke="#fff" stroke-width="2"/><text x="652" y="257" font-size="15" fill="#fff" font-weight="700">GND</text>
+<circle cx="804" cy="252" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="257" font-size="15" text-anchor="end" fill="#9fb6cf">VCC</text>
+<circle cx="636" cy="286" r="8" fill="#1f5fbf" stroke="#fff" stroke-width="2"/><text x="652" y="291" font-size="15" fill="#fff" font-weight="700">2</text>
+<circle cx="804" cy="286" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="291" font-size="15" text-anchor="end" fill="#9fb6cf">A3</text>
+<circle cx="636" cy="320" r="8" fill="#c2410c" stroke="#fff" stroke-width="2"/><text x="652" y="325" font-size="15" fill="#fff" font-weight="700">3</text>
+<circle cx="804" cy="320" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="325" font-size="15" text-anchor="end" fill="#9fb6cf">A2</text>
+<circle cx="636" cy="354" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="652" y="359" font-size="15" fill="#9fb6cf" font-weight="400">4</text>
+<circle cx="804" cy="354" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="359" font-size="15" text-anchor="end" fill="#9fb6cf">A1</text>
+<circle cx="636" cy="388" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="652" y="393" font-size="15" fill="#9fb6cf" font-weight="400">5</text>
+<circle cx="804" cy="388" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="393" font-size="15" text-anchor="end" fill="#9fb6cf">A0</text>
+<circle cx="636" cy="422" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="652" y="427" font-size="15" fill="#9fb6cf" font-weight="400">6</text>
+<circle cx="804" cy="422" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="427" font-size="15" text-anchor="end" fill="#9fb6cf">15</text>
+<circle cx="636" cy="456" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="652" y="461" font-size="15" fill="#9fb6cf" font-weight="400">7</text>
+<circle cx="804" cy="456" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="461" font-size="15" text-anchor="end" fill="#9fb6cf">14</text>
+<circle cx="636" cy="490" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="652" y="495" font-size="15" fill="#9fb6cf" font-weight="400">8</text>
+<circle cx="804" cy="490" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="495" font-size="15" text-anchor="end" fill="#9fb6cf">16</text>
+<circle cx="636" cy="524" r="8" fill="#15803d" stroke="#fff" stroke-width="2"/><text x="652" y="529" font-size="15" fill="#fff" font-weight="700">9</text>
+<circle cx="804" cy="524" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="529" font-size="15" text-anchor="end" fill="#9fb6cf">10</text>
+<text x="836" y="342" font-size="14" fill="#555">Rechte Seite</text><text x="836" y="361" font-size="14" fill="#555">bleibt frei</text>
+<text x="60" y="180" font-size="17" font-weight="700" fill="#222">Tastenbuchse 3,5 mm (TRS)</text><rect x="60" y="192" width="240" height="172" rx="8" fill="#f9fafb" stroke="#555" stroke-width="1.5"/>
+<text x="76" y="352" font-size="13" fill="#555">für Paddle oder Straight Key</text>
+<circle cx="300" cy="218" r="7" fill="#222" stroke="#fff" stroke-width="2"/><text x="284" y="223" font-size="15" text-anchor="end" fill="#222">Schaft (Sleeve)</text>
+<circle cx="300" cy="286" r="7" fill="#1f5fbf" stroke="#fff" stroke-width="2"/><text x="284" y="291" font-size="15" text-anchor="end" fill="#222">Spitze (Tip)</text>
+<circle cx="300" cy="320" r="7" fill="#c2410c" stroke="#fff" stroke-width="2"/><text x="284" y="325" font-size="15" text-anchor="end" fill="#222">Ring</text>
+<text x="60" y="402" font-size="17" font-weight="700" fill="#222">Kopfhörerbuchse 3,5 mm (TRS)</text><rect x="60" y="414" width="240" height="154" rx="8" fill="#f9fafb" stroke="#555" stroke-width="1.5"/>
+<text x="76" y="556" font-size="13" fill="#555">Seitenton und Rufzeichen</text>
+<circle cx="300" cy="440" r="7" fill="#222" stroke="#fff" stroke-width="2"/><text x="284" y="445" font-size="15" text-anchor="end" fill="#222">Schaft (Sleeve)</text>
+<circle cx="300" cy="486" r="7" fill="#15803d" stroke="#fff" stroke-width="2"/><text x="284" y="491" font-size="15" text-anchor="end" fill="#222">Spitze (Tip), links</text>
+<circle cx="300" cy="524" r="7" fill="#15803d" stroke="#fff" stroke-width="2"/><text x="284" y="529" font-size="15" text-anchor="end" fill="#222">Ring, rechts</text>
+<text x="60" y="612" font-size="14" fill="#555">Der Widerstand gehört immer dazu. Kondensator: Plus zum Widerstand. Bogen = Drähte kreuzen sich ohne Verbindung, Punkt = verbunden.</text>
+<text x="60" y="634" font-size="14" fill="#555">Beim Verdrahten das USB-Kabel ausstecken. Bei Nachbauten gilt die Beschriftung auf dem Board.</text>
+</svg>

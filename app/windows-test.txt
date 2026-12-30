@@ -1,0 +1,51 @@
+Dit2Summit on Windows: UNTESTED VERSION
+=======================================
+
+This package was built on a Mac. Nobody has started it on a real Windows PC
+yet, so it may not work at all. If you try it, you are the first tester.
+Thank you!
+
+Please report what works and what doesn't, best with a screenshot:
+https://github.com/Medi64/Dit2Summit/issues
+In the app, open the settings, choose "Version" and press "Copy details", then
+paste the text into your report. It names your Windows version and your
+settings, but not your name or callsign. If the app doesn't start, tell us your
+Windows version and your PC. Say whether you use headphones or speakers. Issues
+are public, so leave out anything private.
+
+A) Without the interface (about 10 minutes)
+
+1. Right-click the ZIP file and choose "Extract All".
+2. Start "Dit2Summit.exe" in the new folder. The app is not signed, so Windows
+   may warn you: "Windows protected your PC". Only continue if you downloaded
+   the file from github.com/Medi64/Dit2Summit: "More info", then "Run anyway".
+3. Do the file and the taskbar show the Dit2Summit icon?
+4. Opening scene: does it run smoothly, and do you hear sound? Start the app
+   three times, there are three different scenes.
+5. Go through the four steps of the first start.
+6. In the settings under "Sound output", choose "Computer" and press "Play
+   sample": is the sound clean, without crackling or dropouts?
+7. Settings, "Version": are your Windows version and processor shown correctly?
+   Press "Copy details" and paste the text somewhere. Does "Report a problem"
+   open GitHub in your browser?
+8. Close the app and start it again: are your name and settings still there?
+
+B) With the interface (Arduino Pro Micro, 5 V and 16 MHz)
+
+The app can't load the interface software directly on Windows yet. Load it by
+hand: the steps are in the app under Help, "Connecting your Morse key". They
+haven't been tested on Windows either. You can also load the Pro Micro on a Mac
+or on Linux, where the app does it for you.
+
+9. Plug in the interface: does the key symbol at the bottom left turn green?
+10. Unplug it and plug it in again: is it detected again?
+11. Press your key: do you hear the sidetone in the headphones on the interface?
+12. Copy a few callsigns in the callsign training and send them back: does the
+    app read your sending correctly?
+13. Sound output "Computer": which delay does the app show,
+    and does it disturb you when sending?
+14. If you have another program that uses MIDI, open it: does the interface stay
+    connected?
+
+To remove the app, delete the folder. Your practice data is in
+%APPDATA%\CW-Trainer, you can delete that folder too.
