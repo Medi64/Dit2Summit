@@ -22,6 +22,11 @@ You practice between 10 and 20 WPM. The goal is to copy and send reliably at 18 
 
 **It is probably not for you** if you are still learning the characters, because the app does not teach them. A course such as [LCWO](https://lcwo.net) is a better start. If you already practice at 20 to 25 WPM, you are beyond what it offers.
 
+## One-minute demo
+
+https://github.com/user-attachments/assets/32486b64-3aa6-4dbc-ae79-851cb7f4313a
+
+
 ![Overview with learning plan and practice time](images/overview.png)
 
 ## What you can practice
