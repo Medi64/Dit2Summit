@@ -1,6 +1,6 @@
 # Third-party components
 
-The MIT License of Dit2Summit covers its own code only. The components below keep their own licenses. In this repository, the license texts are in [`app/fonts`](app/fonts) and [`app/firmware`](app/firmware). Electron is not part of the repository, it is only in the packages. There, the license texts are included in the app: on the Mac under `Dit2Summit.app/Contents/Resources/`, on Debian under `/opt/Dit2Summit/`, on Windows in the extracted folder.
+The MIT License of Dit2Summit covers its own code only. The components below keep their own licenses. In this repository, the license texts are in [`app/fonts`](app/fonts) and [`app/firmware`](app/firmware). Electron is not part of the repository, it is only in the packages. There, the license texts are included in the app: on the Mac under `Dit2Summit.app/Contents/Resources/`, on Linux under `/opt/Dit2Summit/` (package) or `~/.local/share/Dit2Summit/` (script), on Windows in the extracted folder.
 
 | Component | License | Copyright | Text in the app |
 |---|---|---|---|

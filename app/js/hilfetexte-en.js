@@ -13,9 +13,12 @@ export const TASTENCHECK = [
   ['Reset', 'Deletes the recording and starts again. Do this before you plug in a different key, otherwise the values get mixed up. This way you can compare your keys, or the same key before and after cleaning the contacts.'],
 ];
 
+/** Knopf zum Laden der Interface-Software (FW = Firmware), hier und im Reiter «Version» */
+const KNOPF = 'Load Pro Micro FW';
+
 /** Anleitung für die Interface-Software, in der Hilfe und beim ersten Start */
 const LADEN = `<p>Dit2Summit loads the interface software onto the Pro Micro itself, without internet. The window guides you through the steps.</p>
-<div class="knoepfe"><button type="button" class="btn voll" data-tu="flashen">Load the Pro Micro now</button></div><p data-ordner role="status"></p>
+<div class="knoepfe"><button type="button" class="btn voll" data-tu="flashen">${KNOPF}</button></div><p data-ordner role="status"></p>
 <p><b>Use a Pro Micro with 5 V and 16 MHz.</b> The interface has only been tested with this model. There is also a 3.3 V, 8 MHz model that looks almost the same. The sound has not been tested on it. The seller’s description usually says which one you have, and sometimes the board does too. A multimeter tells you for sure: with the USB cable plugged in, there is just under 5 V or 3.3 V between VCC and GND.</p>
 <p><b>The Pro Micro no longer shows up</b></p><p>Usually the software doesn’t match the board, or loading was interrupted. Open the loading window, tick the box for the model and choose “Board doesn’t show up”. Then connect RST to GND twice in quick succession. The board then accepts a new program for about 8 seconds, and loading starts by itself. This can take several tries.</p>
 <p><b>Loading it by hand</b></p><p>The source code of the interface software also comes with the app, so you can change it and load it yourself. The button copies it to your home folder and opens the new folder.</p>
@@ -23,10 +26,10 @@ const LADEN = `<p>Dit2Summit loads the interface software onto the Pro Micro its
 <p>After that there are two ways to continue, and the result is the same. Loading replaces the program that is on the Pro Micro now.</p>
 <p><b>With VS Code and PlatformIO</b></p>${steps(['Install Visual Studio Code and, inside it, the extension “PlatformIO IDE”.', 'In VS Code, choose “File”, then “Open Folder”, and pick the folder “Dit2Summit-Interface” with the version number in your home folder.', 'Plug in the Pro Micro with a USB data cable.', 'Choose “promicro_5V” in the status bar at the bottom.', 'Click the “Upload” arrow. The first time, PlatformIO downloads everything it needs from the internet.'])}
 <p><b>With the Arduino IDE</b></p>${steps(['Install the Arduino IDE. In its preferences, add this address to the additional boards manager URLs: <span class="adresse">https://raw.githubusercontent.com/sparkfun/Arduino_Boards/main/IDE_Board_Manager/package_sparkfun_index.json</span>', 'Install “SparkFun AVR Boards” in the boards manager and “MIDIUSB” in the library manager.', 'In the folder “Dit2Summit-Interface”, open the subfolder “cw-interface-test” and the file “cw-interface-test.ino” in it.', 'Plug in the Pro Micro. Choose the board “SparkFun Pro Micro”, the 5 V, 16 MHz model and the port.', 'Click “Upload”.'])}
-<p><b>On Linux</b></p><p>For loading, your user needs permission to use the port. If it’s missing, the app tells you, and VS Code reports “Permission denied”. On Debian and Ubuntu, run this command in the terminal: <span class="mono adresse">sudo usermod -aG dialout $USER</span></p><p>Then restart the computer, the permission only applies after that.</p>`;
+<p><b>On Linux</b></p><p>For loading, your user needs permission to use the port. If it’s missing, the app tells you, and VS Code reports “Permission denied”. On Debian, Ubuntu and Fedora, run this command in the terminal: <span class="mono adresse">sudo usermod -aG dialout $USER</span></p><p>On Arch, the group is called <span class="mono">uucp</span> instead of <span class="mono">dialout</span>. Then restart the computer, the permission only applies after that.</p>`;
 
 export const HILFE = {
-  laden: LADEN,
+  laden: LADEN, knopf: KNOPF,
   titel: 'Help', auswahl: 'Topics', suchen: 'Search for an abbreviation or meaning',
   treffer: (k) => (k ? `${k} of ${HILFE.kuerzel.length} abbreviations` : 'No abbreviation found. Try a different word.'),
   themen: { train: 'Callsign training', act: 'SOTA/POTA activator', kurz: 'Abbreviations', taste: 'Connecting your Morse key', check: 'Key check', app: 'About Dit2Summit' },
@@ -60,7 +63,7 @@ ${rows([['Reference again', 'REF? or REF AGN', 'Counts as asking again'], ['Only
 <h3>If you did not understand something</h3>${rows([['Repeat', '? or AGN', 'Counts as asking again'], ['Part of the callsign', 'DL1?', 'The full callsign is sent again, counts as asking again'], ['Slower', 'QRS', '3 WPM slower, no deduction']])}
 <h3>Keyboard in the log</h3>${rows([['Next field', 'Tab', 'Jumps ahead'], ['Save', 'Enter', 'Back to the first field']])}
 <p>When you save, Dit2Summit enters the time in UTC for you.</p>
-<h3>Points</h3><p>Every correctly logged QSO scores 100 points at 18 WPM, and fewer at a lower speed. Each time you ask again costs 20%. A successful activation adds 100 points. Time and points appear in the overview, but only callsign training counts towards the learning plan.</p>
+<h3>Points</h3><p>Every correctly logged QSO scores 100 points at 18 WPM, and fewer at a lower speed. Each time you ask again costs 20%. Sending the chaser’s name correctly earns 10 extra points at any speed, once per correctly logged QSO. Leaving the name out costs nothing. A successful activation adds 100 points. Time and points appear in the overview, but only callsign training counts towards the learning plan.</p>
 <p>The chasers send at your listening speed or up to 3 WPM slower. You can change the speed in the ${settings('ton')}.</p>`,
     taste: `<h2>Connecting your Morse key</h2><p>Your paddle or straight key plugs into the interface, and the interface connects to your computer by USB. It generates the dits, the dahs and the sidetone itself, so you hear your key without any noticeable delay.</p>
 ${steps(['Connect the interface to your computer by USB. Dit2Summit detects it automatically, and the key symbol at the bottom of the sidebar turns green. In a narrow window it is at the top. A click on it opens the Morse key settings. The gear next to it opens all settings. A second click on the same symbol or the Esc key closes them again.', 'Plug in your key. Paddle and straight key use the same socket, so only one key is plugged in at a time.', 'Plug your headphones into the interface. Callsigns and sidetone both come from there, so you do not need an audio cable from your computer.', `In the ${settings('taste')}, choose which key is plugged in and send a few characters under “Test your key”.`])}

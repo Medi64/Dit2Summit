@@ -679,7 +679,12 @@ check('6.4 Mit Namen gegrüsst: Der Chaser grüsst mit deinem Namen zurück und 
   await page.type(call, '.log [name=call]');
   const [, greeting] = (await page.text('[data-logtext]')).match(/^Das ist \S+\. Grüsse zum Beispiel mit (G[AEM] [A-Z]+)\.$/) ?? [];
   assert.ok(greeting, 'Vorname steht im Log');
-  assert.match(await hear(page, `${call} ${greeting} UR 559 559 BK`), /^R G[AEM] RENE UR (\d[\dN]{2}) \1 BK$/);
+  const [, received] = (await hear(page, `${call} ${greeting} UR 559 559 BK`)).match(/^R G[AEM] RENE UR (\d[\dN]{2}) \1 BK$/);
+  await hear(page, 'TU 73');
+  await logQso(page, { call, given: '559', received });
+  await page.key('QRT');
+  await page.until(() => !!document.querySelector('.urteil'));
+  assert.equal(await page.text('.urteil'), 'Richtig, +10 für den Namen');
 });
 
 check('6.5 bis 6.7 S2S: Referenz erkannt, REF? beantwortet, Log und Übersicht stimmen', { activator: { ...operating, s2s: true } }, async (page) => {
@@ -923,8 +928,27 @@ check('Interface-Software direkt laden: suchen, bestätigen, laden und mit RST r
   await page.click('[data-modell]');
   await page.click('[data-flash=laden]');
   for (let i = 0; i < 20 && !/nicht geklappt/.test(await page.text('#frage')); i++) await page.advance(300);
-  assert.match(await page.text('#frage'), /usermod -aG dialout[^]*Starte danach den Rechner neu/);
+  assert.match(await page.text('#frage'), /usermod -aG dialout[^]*uucp[^]*Starte danach den Rechner neu/);
   assert.doesNotMatch(await page.text('#frage'), /meldet sich nicht/);
+  await page.press('Escape');
+
+  // Derselbe Knopf im Reiter «Version», auch ohne Interface. Danach steht der Fokus wieder dort.
+  await page.run(() => { board.fault = null; window.cw.stecker(false); });
+  await page.click('.rail .zahnrad');
+  await page.click('.gruppen [data-gruppe=version]');
+  await page.click('.oben [data-tu=flashen]', 'Pro Micro FW laden');
+  await page.advance(600);
+  await page.click('[data-modell]');
+  await page.click('[data-flash=laden]');
+  for (let i = 0; i < 60 && !/Fertig/.test(await page.text('#frage')); i++) await page.advance(300);
+  assert.match(await page.text('#frage'), /geladen und geprüft/);
+  await page.click('[data-flash=zu]');
+  assert.equal(await page.run(() => document.activeElement.dataset.tu), 'flashen');
+
+  // Ohne direktes Laden (Windows) führt der Knopf zur Anleitung
+  await page.run(() => { delete window.huelle.flasher; window.cw.stecker(false); });
+  await page.click('.oben .knoepfe button');
+  assert.equal(await page.run(() => !!document.querySelector('[data-laden]')), true);
 });
 
 check('Info-Knopf: einer pro Seite, er erklärt jede Einstellung auf der Seite', {}, async (page) => {
@@ -1213,7 +1237,8 @@ check('Version: Tabelle in der gewählten Sprache, kopierter Text auf Englisch u
   assert.equal(rows.Tonausgabe, 'Rechner');
   assert.equal(rows['Lautstärke Seitenton'], '8');
   assert.equal(rows.QSB, 'stark');
-  assert.match(rows['Software-Version'], /^\d \(/);
+  assert.match(rows['Interface-Version'], /^4 \(aktuell\)$/);
+  assert.deepEqual(await page.run(() => [...document.querySelectorAll('.oben h2')].map((h) => h.textContent)), ['Dit2Summit App', 'Interface', 'Rechner']);
   await page.click('[data-tu=supportKopieren]');
   await page.advance(10);
   assert.match(await page.text('[data-kopiert]'), /^Kopiert/);
@@ -1327,4 +1352,28 @@ check('Berggeissen nach dem Training: In den Einstellungen ausgeschaltet, kommt 
   await shortBlock(page);
   assert.equal(await page.run(() => !!document.querySelector('#logo')), false);
   assert.equal(await page.text('h1'), 'Block vorzeitig beendet');
+});
+
+check('Status-LED: Lebenszeichen jede Sekunde, 0 beim Beenden, keines an ältere Interface-Software', {}, async (page) => {
+  const beats = async () => (await page.sent()).filter((m) => m[1] === 29).map((m) => m[2]);
+  await page.mark();
+  await page.advance(5000);
+  assert.deepEqual(await beats(), [3, 3, 3, 3, 3]);
+  await page.mark();
+  await page.run(() => { dispatchEvent(new Event('pagehide')); document.dispatchEvent(new Event('visibilitychange')); });
+  await page.advance(3000);
+  assert.deepEqual(await beats(), [0], 'nach der 0 kommt nichts mehr');
+  await page.run(() => dispatchEvent(new Event('pageshow')));
+  await page.plug(false);
+  await page.run(() => { window.cw.fassung = 3; });
+  await page.plug(true);
+  await page.advance(1);
+  await page.mark();
+  await page.advance(5000);
+  assert.deepEqual(await beats(), []);
+});
+
+check('Seitenton: Ohne eigene Wahl gelten 650 Hz', { settings: { hz: undefined } }, async (page) => {
+  const tone = () => page.run(() => window.cw.empfangen.filter((m) => m[1] === 21).at(-1)[2]);
+  assert.equal(await tone(), 65);
 });

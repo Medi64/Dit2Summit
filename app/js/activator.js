@@ -10,6 +10,7 @@ import { plainReference, referenceFor, spokenReference } from './referenzen.js';
 export const KIND = { SOTA: 'S2S', POTA: 'P2P' };
 export const GOAL = { SOTA: 4, POTA: 10 };
 export const SUCCESS_POINTS = 100;
+export const NAME_POINTS = 10; // für den richtig getasteten Namen des Chasers, einmal pro QSO und bei jedem Tempo
 export const SWING = 0.12;   // Unregelmässigkeit eines Chasers mit Straight Key
 const TX_HANG = 1.6; // TX erlischt nach so vielen erkannten Wortabständen (5 Punktlängen), also nach 8 Punktlängen. Ein normaler Wortabstand hat 7.
 const SETTLE = 250;   // ms Ruhe nach einem Chaser, bevor die Eingabe zählt
@@ -276,13 +277,15 @@ export class Activation {
     this.later(heard.qrt ? 0 : cq ? 1200 + 2300 * this.random() : 200 + 500 * this.random(), () => {
       this.fresh = false;
       this.quietSince = this.clock.now();
-      if (heard.qrt) return this.finish();
+      const greeted = () => { if (heard.named && target === this.chaser) this.qsos.at(-1).named = true; };
+      if (heard.qrt) { greeted(); return this.finish(); }
       this.noReport = false;
       this.nobody = false;
       if (target !== this.chaser) {
         if (this.stage === 'rapport') this.free(); else this.unselect();
         this.select(target);
       }
+      greeted();
       if (!this.crowd.length || this.stage !== 'gerufen' || !this.pile(heard, text, target)) this[this.stage](heard);
       this.onChange(this);
     });
@@ -614,7 +617,7 @@ function distance(a, b) {
 
 /**
  * Vergleicht das Log mit dem, was auf dem Band war.
- * Jeder Eintrag bekommt ok, points, queries und errors: 'ruf', 'ges', 'emp', 'ref', 'ohneRef', 'doppelt' oder 'keins'. qso ist das passende QSO.
+ * Jeder Eintrag bekommt ok, points, named, queries und errors: 'ruf', 'ges', 'emp', 'ref', 'ohneRef', 'doppelt' oder 'keins'. qso ist das passende QSO.
  */
 export function evaluate({ log, qsos, wpm, program }) {
   const made = qsos.filter((q) => q.received);
@@ -640,7 +643,8 @@ export function evaluate({ log, qsos, wpm, program }) {
       errors = [qso ? 'ruf' : 'keins'];
     }
     const ok = !errors.length;
-    return { ...entry, qso, ok, errors, queries: qso?.queries ?? 0, points: ok ? score({ repetitions: qso.queries, wpm, reaction: 0, wait: Infinity }) : 0 };
+    const named = ok && !!qso.named;
+    return { ...entry, qso, ok, named, errors, queries: qso?.queries ?? 0, points: ok ? score({ repetitions: qso.queries, wpm, reaction: 0, wait: Infinity }) + (named ? NAME_POINTS : 0) : 0 };
   });
   const right = entries.filter((e) => e.ok).length;
   const portable = entries.filter((e) => e.ok && e.qso.ref).length; // S2S oder P2P

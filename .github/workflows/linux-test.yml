@@ -1,0 +1,104 @@
+# Installs and starts the app on several Linux systems, on computers from GitHub.
+# It only shows whether the app installs, starts and keeps its sandbox. It does not test the key, the interface or the sound.
+# Fedora, Arch and Linux Mint run as containers: their programs and libraries are real, the kernel is the one of the GitHub computer.
+name: Linux start test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [linux-test]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build the packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+      - name: Download Electron
+        run: |
+          version=$(sed -n "s/^VERSION = '\(.*\)'/\1/p" app/linux-paket-bauen.py)
+          mkdir -p app/.electron && cd app/.electron
+          for file in "electron-v$version-linux-x64.zip" SHASUMS256.txt; do
+            curl -fsSL --retry 3 -O "https://github.com/electron/electron/releases/download/v$version/$file"
+          done
+      - run: python3 app/linux-paket-bauen.py x64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: app/dist/*
+          compression-level: 0
+          retention-days: 3
+
+  ubuntu:
+    name: Package on ${{ matrix.os }}
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: packages
+      - name: Install the package
+        run: |
+          sysctl kernel.apparmor_restrict_unprivileged_userns || true
+          sudo apt-get update
+          sudo apt-get install -y xvfb x11-utils imagemagick ./packages/*.deb
+          sudo useradd --create-home tester
+      - name: Start the app
+        run: sudo bash .github/linux-start-test.sh /opt/Dit2Summit/dit2summit
+      - name: Remove the package
+        run: sudo apt-get remove -y dit2summit && test ! -e /opt/Dit2Summit && test ! -e /etc/apparmor.d/dit2summit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots-${{ matrix.os }}
+          path: shots
+          retention-days: 30
+
+  others:
+    name: ${{ matrix.name }}
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Package on Linux Mint, id: mint, image: 'linuxmintd/mint22.3-amd64' }
+          - { name: Script on Fedora, id: fedora, image: 'fedora:latest' }
+          - { name: Script on Arch, id: arch, image: 'archlinux:latest' }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: packages
+      # Only Ubuntu has this restriction. Without this line, the kernel would treat the containers like Ubuntu.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install, start and remove
+        run: >
+          docker run --rm --privileged --shm-size=1g -v "$PWD:/repo" -w /repo ${{ matrix.image }}
+          bash .github/linux-container-test.sh ${{ matrix.id }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots-${{ matrix.id }}
+          path: shots
+          retention-days: 30

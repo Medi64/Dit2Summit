@@ -267,6 +267,24 @@ int main() {
     check("Rauschen: ohne Gleichanteil, begrenzt, abschaltbar", std::labs(sum / 65535) <= 20 && loudest > 1500 && loudest <= 4000 && n.sample() == 0,
           std::to_string(sum / 65535) + " " + std::to_string(loudest));
   }
+  {
+    // Verlauf der Status-LED: Zeichen pro 100 ms. o = aus, s = schwach, b = blinkend, H = hell
+    auto show = [](StatusLight &l, bool tone, bool app, int ms) {
+      std::string s;
+      for (int i = 0; i < ms * TICKS_PER_MS; i++) { l.update(tone, app); if (i % (100 * TICKS_PER_MS) == 50) s += "osbH"[l.level]; }
+      return s;
+    };
+    StatusLight l;
+    std::string s = show(l, false, false, 2000);
+    check("LED ohne App: blinkt einmal pro Sekunde", s == "bbbbbooooobbbbbooooo", s);
+    s = show(l, false, true, 500) + show(l, true, true, 200) + show(l, false, true, 200);
+    check("LED mit App: schwach, beim Tasten hell", s == "sssssHHss", s);
+    s = show(l, true, false, 200) + show(l, false, false, 300) + show(l, true, false, 100) + show(l, false, false, 1300);
+    check("LED ohne App: im Takt hell, Blinken erst eine Sekunde danach", s == "HHoooHoooooooooobbb", s);
+    StatusLight m; int changes = 0;
+    for (int i = 0; i < 20000; i++) changes += m.update(false, true);
+    check("LED: Register nur bei einer Änderung geschrieben", changes == 1, std::to_string(changes));
+  }
   printf(failures ? "\n%d Fehler\n" : "\nAlles in Ordnung\n", failures);
   return failures != 0;
 }

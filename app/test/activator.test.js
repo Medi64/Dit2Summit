@@ -331,6 +331,29 @@ test('Mit Namen begrüsst: Der Chaser grüsst mit dem Namen aus dem Profil zurü
   assert.equal(talk(`${call} UR 559 559 BK`), a.chaser.reply);
 });
 
+test('Extrapunkte: 10 für den richtig getasteten Namen, einmal pro richtig geloggtem QSO', () => {
+  const play = (first, last, { wpm = 18, given = '559', pileup = 'kein' } = {}) => {
+    const { a, talk } = setup({ names: true, pileup });
+    talk('CQ SOTA DE HB9ABC/P K');
+    const { call, name } = a.chaser ?? a.crowd[0];
+    const fill = (text) => text.replace('NAME', name.toUpperCase()).replace('CALL', call);
+    talk(fill(first));
+    const { received } = a.qsos.at(-1);
+    talk(fill(last));
+    return evaluate({ log: [{ call, given, received }], qsos: a.qsos, wpm, program: 'SOTA' });
+  };
+  const points = (...args) => play(...args).points;
+  assert.equal(points('CALL UR 559 559 BK', 'TU 73 EE'), 100, 'ohne Namen kein Abzug');
+  assert.equal(points('CALL GM NAME UR 559 559 BK', 'TU 73 EE'), 110, 'bei der Begrüssung');
+  assert.equal(points('CALL UR 559 559 BK', 'TU 73 NAME EE'), 110, 'beim Abschied');
+  assert.equal(points('CALL UR 559 559 BK', 'TU 73 NAME QRT'), 110, 'zusammen mit QRT');
+  assert.equal(points('CALL GM NAME UR 559 559 BK', 'TU 73 NAME EE'), 110, 'nur einmal');
+  assert.equal(points('CALL GM XQXQ UR 559 559 BK', 'TU 73 EE'), 100, 'falscher Name');
+  assert.equal(points('CALL GM NAME UR 559 559 BK', 'TU 73 EE', { given: '579' }), 0, 'falsch geloggt');
+  assert.equal(points('CALL GM NAME UR 559 559 BK', 'TU 73 EE', { wpm: 15 }), 93, 'unabhängig vom Tempo');
+  assert.equal(points('CALL GM NAME UR 559 559 BK', 'TU 73 EE', { pileup: '4' }), 110, 'im Pile-up');
+});
+
 const calls = (sent) => sent.map((c) => c.text);
 
 test('Pile-up: alle rufen, einer wird ausgewählt, die anderen warten', () => {

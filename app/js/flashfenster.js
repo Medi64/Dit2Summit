@@ -20,7 +20,8 @@ export function openFlasher({ box, page, flasher, running, failed = () => {} }) 
     box.innerHTML = '';
     box.onkeydown = null;
     page.inert = false;
-    if (before?.isConnected) before.focus();
+    // Der Reiter «Version» zeichnet seine Karten neu, wenn das Board kommt oder geht.
+    (before?.isConnected ? before : page.querySelector('[data-tu=flashen]'))?.focus();
   };
   const can = { laden: () => model && boards.length === 1 && !boards[0].falsch, reset: () => model && !boards.length };
   const found = () => {

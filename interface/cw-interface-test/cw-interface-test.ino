@@ -3,6 +3,7 @@
 //
 // D2 = tip (dit or straight key), D3 = ring (dah), GND = sleeve
 // D9 = sound (PWM with 1000 steps, timer 4), through 1 kOhm to a piezo or headphones
+// D6 = status LED through 1 kOhm to GND, optional (PWM from the same timer 4, channel D)
 //
 // Keyer and sound run entirely in a timer interrupt. Whatever the computer
 // does on USB can therefore not hold up the sound.
@@ -29,7 +30,7 @@ const uint8_t VOICES = MOST;
 #else
 const uint8_t VOICES = 3;
 #endif
-const uint8_t VERSION = 3;  // for the app: from 2 on, the board plays callsigns, from 3 on, it reports contact bounce
+const uint8_t VERSION = 4;  // for the app: from 2 on, the board plays callsigns, from 3 on, it reports contact bounce, from 4 on, status LED
 const uint8_t LOG_TIP = 1;  // only for the log, is not sent by MIDI
 // 16,000 samples per second at 16 MHz, 8000 at 8 MHz
 const uint16_t SAMPLE_RATE = F_CPU / 1000;
@@ -59,6 +60,11 @@ Voice sidetone;
 Output output;
 Buffer buffer;
 Noise noise;
+
+StatusLight light;
+volatile bool appConnected = false;
+// Brightness of the LED from 0 to PWM_STEPS - 1, in the order of StatusLight
+const uint16_t LIGHT_LEVELS[] = {0, 40, 250, PWM_STEPS - 1};
 
 volatile uint32_t tipEdge = 0, ringEdge = 0;
 volatile uint16_t latencyCount = 0;
@@ -97,6 +103,22 @@ void pushEvent(uint8_t note, bool on) {
   queueHead = next;
 }
 
+// Directly through the registers, because analogWrite() and digitalWrite() would change timer 4, which makes the sound.
+// The sound output uses TC4H too, so no interrupt may come in between. This takes less than 1 µs.
+void showLight(uint8_t level) {
+  if (level == StatusLight::OFF) {
+    DDRD &= ~_BV(PD7);  // D6 disconnected: the value 0 would still give short pulses
+    return;
+  }
+  const uint16_t value = LIGHT_LEVELS[level];
+  const uint8_t high = value >> 8, low = value & 0xFF;
+  noInterrupts();
+  TC4H = high;
+  OCR4D = low;
+  interrupts();
+  DDRD |= _BV(PD7);
+}
+
 // Runs with interrupts enabled, so that the sound does not have to wait for the keyer.
 void keyerTick() {
   tickCount++;
@@ -122,6 +144,7 @@ void keyerTick() {
 
   const uint8_t before = keyer.note;
   keyer.tick(tip, ring);
+  if (light.update(keyer.note != 0, appConnected)) showLight(light.level);
   if (keyer.note == before) return;
   if (before) pushEvent(before, false);
   if (keyer.note) pushEvent(keyer.note, true);
@@ -222,7 +245,7 @@ ISR(TIMER3_COMPA_vect) {
 // ---- Settings ----
 
 uint8_t wpm = 15;
-uint16_t toneHz = 600;
+uint16_t toneHz = 650;
 uint8_t volume = 5;
 
 void setWpm(int v) {
@@ -326,11 +349,19 @@ void sendBounce(uint8_t controller, volatile uint8_t &bounce) {
 }
 
 void readMidi() {
-  static uint32_t lastPacket = 0;
+  static uint32_t lastPacket = 0, lastAlive = 0;
+  static uint8_t aliveSeconds = 0;
   midiEventPacket_t packet;
   while ((packet = MidiUSB.read()).header != 0) {
-    lastPacket = millis();
     const uint8_t value = packet.byte3;
+    // Sign of life from the app: valid for this many seconds, 0 means closed. It does not count as playback,
+    // or an interrupted tone would keep sounding as long as the app runs.
+    if (packet.byte1 == 0xB0 && packet.byte2 == 29) {
+      lastAlive = millis();
+      aliveSeconds = value;
+      continue;
+    }
+    lastPacket = millis();
     if (packet.byte1 == 0x90 || packet.byte1 == 0x80) {
       setVoice(packet.byte2 - NOTE_VOICE, packet.byte1 == 0x90 ? value : 0);
       continue;
@@ -352,6 +383,8 @@ void readMidi() {
       case 123: silenceVoices(); break;
     }
   }
+  if (aliveSeconds && millis() - lastAlive > aliveSeconds * 1000UL) aliveSeconds = 0;
+  appConnected = aliveSeconds > 0;
   // If the app stops in the middle of playback, no tone should keep sounding.
   if (millis() - lastPacket > 3000) silenceVoices();
 }
@@ -667,7 +700,7 @@ void setup() {
     rampTable[i] = lround(127.5 * (1 - cos(M_PI * i / RAMP_SAMPLES)));
 
   setWpm(15);
-  setTone(600);
+  setTone(toneHz);
   setVolume(volume);
 
   // Ring already closed at power-on: two-pole plug, so a straight key
@@ -682,7 +715,8 @@ void setup() {
   noInterrupts();
   TCCR4B = 0;
   // TCCR4C first: its bits 4 to 7 mirror TCCR4A, a 0 written afterwards switches the output off.
-  TCCR4C = 0;
+  // Channel D for the LED on D6: lit up to the compare value, D12 stays free.
+  TCCR4C = _BV(COM4D1) | _BV(PWM4D);
   TCCR4A = _BV(COM4B0) | _BV(PWM4B);
   TCCR4D = 0;
   TCCR4E = 0;

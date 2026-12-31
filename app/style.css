@@ -32,7 +32,7 @@ h1,h2,p{margin:0}
 .karte h2{font-size:20px;font-weight:600}
 .spalte{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .spalte .karte{flex:0 0 auto}.spalte .karte.voll{flex:1 0 auto}
-.angabenkarten{display:flex;flex-direction:column;gap:20px}.spalten{columns:280px;column-gap:20px}.spalten .karte{break-inside:avoid;margin-bottom:20px}.spalten .karte:last-child{margin-bottom:0}
+.angabenkarten{display:flex;flex-direction:column;gap:20px}.angabenkarten .oben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}.spalten{columns:280px;column-gap:20px}.spalten .karte{break-inside:avoid;margin-bottom:20px}.spalten .karte:last-child{margin-bottom:0}
 .angaben{border-collapse:collapse;width:100%}.angaben :is(th,td){padding:7px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;overflow-wrap:anywhere}.angaben th{padding-right:12px;color:var(--mut);width:1%;white-space:nowrap}.angaben td{font-weight:600;text-align:right}.spalten~.karte td{text-align:left}.angaben tr:first-child>*{border-top:0}
 .paar{display:flex;justify-content:space-between;gap:12px}.paar b{white-space:nowrap}
 .mut{color:var(--mut)}.klein{font-size:15px}

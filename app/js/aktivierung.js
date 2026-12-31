@@ -6,7 +6,7 @@ import { SYMBOLE, closeButton } from './symbole.js';
 import { esc } from './seiten.js';
 import { goalState } from './plan.js';
 import { plainReference, spokenReference } from './referenzen.js';
-import { Activation, GOAL, KIND, SUCCESS_POINTS, activatorCall, evaluate, parseReference } from './activator.js';
+import { Activation, GOAL, KIND, NAME_POINTS, SUCCESS_POINTS, activatorCall, evaluate, parseReference } from './activator.js';
 
 const NEEDED = ['call', 'given', 'received']; // dazu mit S2S oder P2P die Referenz, sie darf leer sein
 const clean = (text) => text.replace(/\s/g, '').toUpperCase();
@@ -246,7 +246,7 @@ ${host.volumes(true)}<div class="spick breit"><span class="mut">${x.rueckfragen}
   // ---- Auswertung ----
 
   function verdict(e) {
-    if (e.ok) return x.richtig(e.queries);
+    if (e.ok) return x.richtig(e.queries) + (e.named ? x.mitName(NAME_POINTS) : '');
     return `${x.falsch} ${e.errors.map((k) => x.fehler[k](e.qso, KIND[site.program])).join(' ')}`;
   }
 

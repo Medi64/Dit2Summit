@@ -7,8 +7,8 @@ on: workflow_dispatch
 permissions: {}
 
 env:
-  TAG: v0.6.9
-  ZIP: Dit2Summit-0.6.9-windows-x64.zip
+  TAG: v0.6.13
+  ZIP: Dit2Summit-0.6.13-windows-x64.zip
   SUMS: SHA256SUMS.txt
 
 jobs:

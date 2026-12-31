@@ -1,6 +1,6 @@
 # Dit2Summit: Softwaredokumentation
 
-Stand: 30. Dezember 2026, App 0.6.9, Schnittstelle des Interface Fassung 3
+Stand: 31. Dezember 2026, App 0.6.13, Schnittstelle des Interface Fassung 4
 
 Dieses Dokument beschreibt, wie Dit2Summit aufgebaut ist und wie man es baut, prüft und weiterentwickelt. Massgebend ist der Code. Die Bedienung erklärt die Hilfe in der App.
 
@@ -84,7 +84,7 @@ Voraussetzungen:
 | App in Chrome | macOS mit Google Chrome und `python3` |
 | Tests | Node.js ab Version 22 oder Visual Studio Code unter `/Applications`, für die Tests der Testcheckliste dazu Google Chrome |
 | Mac-App | Mac, `app/.electron/electron-v45.8.2-darwin-arm64.zip` und `SHASUMS256.txt` |
-| Linux-Paket | Mac, `python3`, das passende Electron für Linux in `app/.electron/` |
+| Linux-Paket | Mac oder Linux (dort mit `rsvg-convert`), `python3`, das passende Electron für Linux in `app/.electron/` |
 | Interface | Visual Studio Code mit PlatformIO oder Arduino IDE |
 
 ## 3. Ordner und Dateien
@@ -109,6 +109,7 @@ Dit2Summit/
 │   ├── pruefung/            Prüfung der Logik ohne Board
 │   └── platformio.ini       Boards und Bauvarianten
 ├── hardware/                Schaltpläne für KiCad
+├── linux/                   Installation ohne `.deb`, etwa für Fedora und Arch
 ├── images/                  Bilder für das README
 └── docs/                    dieses Dokument und die Testcheckliste
 ```
@@ -261,7 +262,7 @@ Gewählt wird die Sprache in den Einstellungen im Profil, beim ersten Start auch
 
 ### Reiter «Version»
 
-`details()` in `support.js` stellt die Angaben als Tabellen zusammen, `supportText()` macht daraus einen englischen Text für Meldungen auf GitHub. In der Oberfläche steht bewusst nirgends «Support», Hilfe gibt es freiwillig und nach Möglichkeit. Meldungen sind öffentlich, darum gehören Name, Rufzeichen, Übungsdaten und Pfade nie hinein. `watchErrors()` merkt sich alle Fehler, die sonst nur in der Konsole stünden. Dazu kommen fehlender Zugriff auf MIDI, misslungenes Speichern und misslungenes Laden der Interface-Software. Steigt `VERSION` in `cw-interface-test.ino`, muss `FIRMWARE` in `midi.js` mit, ein Test prüft das.
+`details()` in `support.js` stellt die Angaben als Tabellen zusammen, zuoberst immer App, Interface und Rechner, `supportText()` macht daraus einen englischen Text für Meldungen auf GitHub. In der Oberfläche steht bewusst nirgends «Support», Hilfe gibt es freiwillig und nach Möglichkeit. Meldungen sind öffentlich, darum gehören Name, Rufzeichen, Übungsdaten und Pfade nie hinein. `watchErrors()` merkt sich alle Fehler, die sonst nur in der Konsole stünden. Dazu kommen fehlender Zugriff auf MIDI, misslungenes Speichern und misslungenes Laden der Interface-Software. Steigt `VERSION` in `cw-interface-test.ino`, muss `FIRMWARE` in `midi.js` mit, ein Test prüft das.
 
 ### Erster Start
 
@@ -283,7 +284,7 @@ open -n app/dist/Dit2Summit.app --args --probe
 - Es läuft immer nur eine Instanz. Ein zweiter Start holt das vorhandene Fenster nach vorn.
 - `bruecke.cjs` gibt der Seite nur wenige Funktionen. Mit `huelle.sprache()` wechselt die Menüleiste auf dem Mac die Sprache.
 - `huelle.interfaceOrdner()` kopiert die beiliegende Interface-Software nach `~/Dit2Summit-Interface-<Version>` und öffnet den Ordner. Vorhandene Dateien bleiben unverändert. Direkt in der App liesse sie sich nicht übersetzen, weil PlatformIO in den Ordner schreibt.
-- `huelle.flasher` sucht Boards und lädt die beiliegende Interface-Software, auf dem Mac und unter Linux. Den Zugriff auf den Anschluss macht `seriell.js` in der Hülle, die Seite bestimmt nie, was geladen wird. Web Serial taugt dafür nicht: Boards ohne Seriennummer fehlen in der Liste, und die Auswahl verlangt auf dem Mac Zugriff auf Bluetooth. Fehlt unter Linux das Recht für den Anschluss (`EACCES`), nennt das Fenster den Befehl für die Gruppe `dialout` und den nötigen Neustart.
+- `huelle.flasher` sucht Boards und lädt die beiliegende Interface-Software, auf dem Mac und unter Linux. Den Zugriff auf den Anschluss macht `seriell.js` in der Hülle, die Seite bestimmt nie, was geladen wird. Web Serial taugt dafür nicht: Boards ohne Seriennummer fehlen in der Liste, und die Auswahl verlangt auf dem Mac Zugriff auf Bluetooth. Fehlt unter Linux das Recht für den Anschluss (`EACCES`), nennt das Fenster den Befehl für die Gruppe `dialout` (Debian, Ubuntu, Fedora), den Namen `uucp` für Arch und den nötigen Neustart.
 - Für den Reiter «Version»: `huelle.system()` liefert Version, Baudatum, Betriebssystem und Prozessor, ohne Rechnername, Benutzer und Pfade. `huelle.kopieren(text)` legt Text in die Zwischenablage. `huelle.problemMelden()` öffnet die Issues auf GitHub im Browser, die Adresse steht fest in `main.js`. Das Baudatum tragen die Bauprogramme als `gebaut` in die ausgelieferte `package.json` ein.
 - `backgroundThrottling` ist aus, damit die Zeitsteuerung im Hintergrund weiterläuft.
 
@@ -441,7 +442,7 @@ Ist die Option eingeschaltet, aktiviert unter je fünf Chasern einer selbst. Er 
 | `doppelt` | Schon geloggt |
 | `keins` | Kein passendes QSO |
 
-Jedes richtige QSO gibt Punkte nach der Formel aus Kapitel 5, ohne Bonus und mit Rückfragen statt Wiederholungen. Erfolgreich ist eine Aktivierung ab 4 richtigen QSOs (SOTA) oder 10 (POTA), das gibt 100 Punkte dazu.
+Jedes richtige QSO gibt Punkte nach der Formel aus Kapitel 5, ohne Bonus und mit Rückfragen statt Wiederholungen. Hat der Benutzer den angezeigten Namen des Chasers irgendwann im QSO richtig getastet (`named`), kommen `NAME_POINTS` = 10 Punkte dazu, unabhängig vom Tempo und höchstens einmal pro QSO. Ohne Namen gibt es keinen Abzug. Erfolgreich ist eine Aktivierung ab 4 richtigen QSOs (SOTA) oder 10 (POTA), das gibt 100 Punkte dazu.
 
 ## 7. CW-Keyer
 
@@ -602,13 +603,16 @@ USB-MIDI auf Kanal 1. Die App erkennt das Interface am Gerätenamen: `NAMES` in 
 | CC 24 | Taste | 0 = Straight Key, sonst Paddle |
 | CC 25, 26, 27 | Tonhöhe der Stimmen 1 bis 3 | mal 10 Hz |
 | CC 28 | Pegel Bandrauschen | 0–127 |
+| CC 29 | Lebenszeichen für die Status-LED | Gültig so viele Sekunden, 0 = App beendet |
 | CC 123 | Ruhe: Stimmen und Rauschen aus | beliebig |
 | Note 64, 65, 66 On/Off | Ton der Stimmen 1 bis 3 | Anschlagstärke = Lautstärke |
 
 ### Ablauf und Regeln
 
 - Beim Verbinden und nach jeder Änderung von Tempo, Ton oder Taste sendet die App CC 7 und 20 bis 24. CC 24 kommt zuletzt und löst die Antwort mit CC 119 und Note 63 aus.
-- Ohne CC 119 nimmt die App Fassung 1 an. Ab Fassung 2 gibt das Interface Rufzeichen aus, ab Fassung 3 meldet es das Prellen.
+- Ohne CC 119 nimmt die App Fassung 1 an. Ab Fassung 2 gibt das Interface Rufzeichen aus, ab Fassung 3 meldet es das Prellen, ab Fassung 4 steuert es die Status-LED.
+- Ab Fassung 4 sendet die App jede Sekunde CC 29 mit dem Wert 3. Ist ihr Fenster verborgen, ist der Wert 100, weil der Browser dann die Zeitgeber drosselt. Beim Beenden folgt 0, danach sendet die App nichts mehr. Der Browser meldet «visibilitychange» nämlich erst nach «pagehide», eine 100 danach hielte die LED noch 100 Sekunden an. Bleibt das Lebenszeichen aus, gilt die App nach Ablauf der Zeit als getrennt.
+- CC 29 zählt nicht als Meldung für die 3-Sekunden-Regel zu Stimmen und Rauschen. Älterer Interface-Software schickt die App darum kein Lebenszeichen, dort würde es die Regel aushebeln.
 - Bleiben 3 Sekunden lang Meldungen aus, schaltet das Interface Stimmen und Rauschen ab. Darum wiederholt die App den Pegel des Bandrauschens jede Sekunde.
 - Ist «Paddle» gewählt und der Ring 3 Sekunden geschlossen, fragt die App, ob ein Straight Key eingesteckt ist.
 - Bei der Tonausgabe «Rechner» ist CC 7 immer 0.
@@ -621,7 +625,7 @@ USB-MIDI auf Kanal 1. Die App erkennt das Interface am Gerätenamen: `NAMES` in 
 | Datei in `interface/cw-interface-test/` | Inhalt |
 |---|---|
 | `cw-interface-test.ino` | Interrupts, USB-MIDI, serieller Monitor, Einrichtung der Timer |
-| `cw_core.h` | Entprellen, Keyer, Stimmen, Rauschen, Ausgabe, ohne Bezug zum Arduino |
+| `cw_core.h` | Entprellen, Keyer, Stimmen, Rauschen, Ausgabe, Status-LED, ohne Bezug zum Arduino |
 | `sine_table.h` | Sinustabelle mit 1024 Werten |
 | `messung.h` | Messprogramm für die Zahl der Stimmen |
 
@@ -632,6 +636,7 @@ USB-MIDI auf Kanal 1. Die App erkennt das Interface am Gerätenamen: `NAMES` in 
 | 2 | Spitze: Punkt oder Straight Key |
 | 3 | Ring: Strich |
 | 9 | Ton, über 1 kΩ und danach 10 µF in Serie an den Kopfhörer, Pluspol des Kondensators zum Widerstand |
+| 6 | Status-LED, freiwillig: Pin 6, 1 kΩ, langes Bein der LED, kurzes Bein an GND |
 | GND | Masse für Taste und Kopfhörer |
 
 Das ist die «Budget-Lösung», sie ist so aufgebaut und getestet. Der Kondensator sperrt den Gleichanteil. Der Widerstand gehört immer dazu. Verstärker, Aktivbox oder Funkgerät dürfen nicht angeschlossen werden. Das [Anschlussdiagramm](bilder/anschlussdiagramm.svg) zeigt den Aufbau.
@@ -653,7 +658,9 @@ Ton und Keyer laufen vollständig in Interrupts. Was am USB passiert, hält sie 
 - **Entprellen Straight Key:** Die erste Änderung wirkt sofort, dann ist der Kontakt 5 ms gesperrt.
 - **Iambic B:** Ein gehaltener Gegenkontakt zählt erst nach 75 % des Punkts oder 45 % des Strichs. Neu gedrückt zählt er immer.
 - **Klang:** Jeder Ton steigt und fällt während 8 ms, damit nichts klickt.
-- **Ohne App:** Beim Einschalten gelten 15 WPM, 600 Hz, Lautstärke 5 und Iambic B. Ist der Ring schon geschlossen, gilt «Straight Key», sonst «Paddle».
+- **Ohne App:** Beim Einschalten gelten 15 WPM, 650 Hz, Lautstärke 5 und Iambic B. Ist der Ring schon geschlossen, gilt «Straight Key», sonst «Paddle».
+- **Status-LED:** Ohne App blinkt sie einmal pro Sekunde, mit App leuchtet sie schwach. Beim Tasten leuchtet sie hell im Takt, bei Rufzeichen der App nie. Ohne App beginnt das Blinken erst eine Sekunde nach dem letzten Zeichen wieder. Die Logik steht in `StatusLight`, die Helligkeiten in `LIGHT_LEVELS`.
+- **LED und Ton:** Die LED hängt am Kanal D von Timer 4, der auch den Ton ausgibt. `showLight()` schreibt deshalb direkt in die Register, `analogWrite()` und `digitalWrite()` sind an Pin 6 verboten. Geschrieben wird nur bei einem Wechsel, der Ton wird dafür weniger als 1 µs gesperrt. Ist keine LED angeschlossen, ändert sich nichts.
 
 Mehr als drei Stimmen schafft das Board mit Bandrauschen nicht.
 
@@ -672,7 +679,7 @@ Es gibt zwei Wege. Das Projekt ist für PlatformIO eingerichtet, mit der Arduino
 | `micro` | Arduino Micro, nur übersetzt, nicht getestet |
 | `messung` | Messprogramm für die Zahl der Stimmen, danach wieder `promicro_5V` laden |
 
-**Direkt aus der App:** In der Hilfe unter «Morsetaste anschliessen» lädt «Pro Micro jetzt laden» die fertig übersetzte Software aus `app/firmware/`. Geladen wird nur, wenn genau ein passendes Board steckt und der Haken bei 5 V/16 MHz gesetzt ist. Vor dem Löschen prüft die App Bootloader und Chip. Die erste Speicherseite schreibt sie zuletzt: Bricht etwas ab, bleibt das Board im Bootloader, und man kann es nochmals versuchen. Nach jeder Änderung an `cw-interface-test/` muss `interface/firmware-bauen.command` laufen, ein Test prüft das.
+**Direkt aus der App:** In der Hilfe unter «Morsetaste anschliessen» und in den Einstellungen unter «Version» in der Karte «Interface» lädt «Pro Micro FW laden» die fertig übersetzte Software aus `app/firmware/`. Geladen wird nur, wenn genau ein passendes Board steckt und der Haken bei 5 V/16 MHz gesetzt ist. Vor dem Löschen prüft die App Bootloader und Chip. Die erste Speicherseite schreibt sie zuletzt: Bricht etwas ab, bleibt das Board im Bootloader, und man kann es nochmals versuchen. Nach jeder Änderung an `cw-interface-test/` muss `interface/firmware-bauen.command` laufen, ein Test prüft das.
 
 **Arduino IDE:**
 
@@ -683,13 +690,13 @@ Es gibt zwei Wege. Das Projekt ist für PlatformIO eingerichtet, mit der Arduino
 
 Geladen wurde bisher nur mit PlatformIO, der Weg mit der Arduino IDE ist nicht erprobt. Das Messprogramm gibt es nur mit PlatformIO.
 
-Mit PlatformIO belegt `promicro_5V` 17 482 von 28 672 Bytes Programmspeicher (61 %) und 1040 von 2560 Bytes RAM (41 %).
+Mit PlatformIO belegt `promicro_5V` 17 784 von 28 672 Bytes Programmspeicher (62 %) und 1058 von 2560 Bytes RAM (41 %).
 
 ### Serieller Monitor
 
 115 200 Baud. Die Befehle sind `s`, `p`, `x`, `a`, `b`, `w18`, `t600`, `v5`, `i`, `n`, `l` und `h`. Die [Anleitung in `interface`](../interface/README.md) erklärt sie. Am nützlichsten ist `i`: Es zeigt Verzögerung, Prellen, Rechenzeit und die Zahl verspäteter Tonwerte.
 
-Die Anzeige «Ton Fassung 9» zählt die Fassungen des Programms. Sie ist nicht dasselbe wie die Fassung 3 der Schnittstelle.
+Die Anzeige «Ton Fassung 9» zählt die Fassungen des Programms. Sie ist nicht dasselbe wie die Fassung 4 der Schnittstelle.
 
 ## 12. Bauen und Verteilen
 
@@ -708,6 +715,8 @@ python3 app/linux-paket-bauen.py x64
 ```
 
 Das Programm baut auf dem Mac ein `.deb` und ein `.tar.gz` in `app/dist/`. Mit `arm64` statt `x64` entsteht ein Paket für den Raspberry Pi mit 64-Bit-System. Das `.deb` installiert nach `/opt/Dit2Summit` und richtet bei Bedarf ein AppArmor-Profil ein, das neuere Ubuntu-Versionen verlangen.
+
+Für Systeme ohne `.deb`, etwa Fedora und Arch, liegt im öffentlichen Repository `linux/install.sh`. Es lädt dasselbe Electron, prüft die Summe und installiert ins Benutzerverzeichnis (`~/.local/share/Dit2Summit`), `linux/uninstall.sh` entfernt es wieder. Electron-Version und Prüfsummen stehen im Skript selbst und müssen bei einer neuen Electron-Version zusammen mit `VERSION` in `linux-paket-bauen.py` nachgeführt werden. Neue Dateien der App müssen in beiden stehen (`FILES` und die Schleife im Skript). Der Schutzmechanismus von Electron braucht dort «user namespaces», das Skript prüft das vorher.
 
 ### Windows
 
@@ -729,7 +738,7 @@ Nicht in Git sind `.electron/`, `dist/` und `.pio/`.
 
 ### Automatische Tests
 
-`app/test.command` startet alle Tests mit der in Node.js eingebauten Testfunktion. Fehlt Node.js, verwendet es die Laufzeit aus Visual Studio Code. Stand dieses Dokuments: 185 Tests, alle bestanden.
+`app/test.command` startet alle Tests mit der in Node.js eingebauten Testfunktion. Fehlt Node.js, verwendet es die Laufzeit aus Visual Studio Code. Stand dieses Dokuments: 188 Tests, alle bestanden.
 
 | Datei in `app/test/` | Prüft |
 |---|---|

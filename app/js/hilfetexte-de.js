@@ -13,9 +13,12 @@ export const TASTENCHECK = [
   ['Zurücksetzen', 'Löscht die Aufzeichnung und beginnt neu. Mach das, bevor du eine andere Taste einsteckst, sonst vermischen sich die Werte. So kannst du deine Tasten vergleichen oder dieselbe Taste vor und nach dem Reinigen der Kontakte.'],
 ];
 
+/** Knopf zum Laden der Interface-Software (FW = Firmware), hier und im Reiter «Version» */
+const KNOPF = 'Pro Micro FW laden';
+
 /** Anleitung für die Interface-Software, in der Hilfe und beim ersten Start */
 const LADEN = `<p>Dit2Summit lädt die Interface-Software selbst auf den Pro Micro, ohne Internet. Das Fenster führt dich durch die Schritte.</p>
-<div class="knoepfe"><button type="button" class="btn voll" data-tu="flashen">Pro Micro jetzt laden</button></div><p data-ordner role="status"></p>
+<div class="knoepfe"><button type="button" class="btn voll" data-tu="flashen">${KNOPF}</button></div><p data-ordner role="status"></p>
 <p><b>Nimm einen Pro Micro mit 5 V und 16 MHz.</b> Nur mit diesem Modell ist das Interface geprüft. Es gibt auch ein Modell mit 3.3 V und 8 MHz, das fast gleich aussieht. Dort ist der Ton nicht geprüft. Welches du hast, steht meist in der Beschreibung des Händlers, manchmal auch auf dem Board. Mit einem Messgerät ist es sicher: Zwischen VCC und GND liegen am USB-Kabel knapp 5 V oder 3.3 V.</p>
 <p><b>Der Pro Micro meldet sich nicht mehr</b></p><p>Dann passt meist die Software nicht zum Board, oder das Laden wurde unterbrochen. Öffne das Fenster zum Laden, setze den Haken beim Modell und wähle «Board meldet sich nicht». Verbinde dann RST zweimal kurz hintereinander mit GND. Danach nimmt das Board rund 8 Sekunden lang ein neues Programm an, und das Laden beginnt von selbst. Das braucht manchmal mehrere Versuche.</p>
 <p><b>Von Hand laden</b></p><p>Der Quellcode der Interface-Software liegt der App ebenfalls bei. So kannst du sie auch ändern und selbst laden. Der Knopf kopiert sie in deinen Benutzerordner und öffnet den neuen Ordner.</p>
@@ -23,10 +26,10 @@ const LADEN = `<p>Dit2Summit lädt die Interface-Software selbst auf den Pro Mic
 <p>Danach gibt es zwei Wege, das Ergebnis ist dasselbe. Beim Laden wird das bisherige Programm auf dem Pro Micro ersetzt.</p>
 <p><b>Mit VS Code und PlatformIO</b></p>${steps(['Installiere Visual Studio Code und darin die Erweiterung «PlatformIO IDE».', 'Wähle in VS Code «Datei», dann «Ordner öffnen», und nimm den Ordner «Dit2Summit-Interface» mit der Versionsnummer aus deinem Benutzerordner.', 'Stecke den Pro Micro mit einem USB-Datenkabel ein.', 'Wähle unten in der Statusleiste «promicro_5V».', 'Klicke auf den Pfeil «Upload». Beim ersten Mal lädt PlatformIO alles Nötige aus dem Internet.'])}
 <p><b>Mit der Arduino IDE</b></p>${steps(['Installiere die Arduino IDE. Trage in ihren Einstellungen bei den zusätzlichen Boardverwalter-URLs diese Adresse ein: <span class="adresse">https://raw.githubusercontent.com/sparkfun/Arduino_Boards/main/IDE_Board_Manager/package_sparkfun_index.json</span>', 'Installiere im Boardverwalter «SparkFun AVR Boards» und im Bibliotheksverwalter «MIDIUSB».', 'Öffne im Ordner «Dit2Summit-Interface» den Unterordner «cw-interface-test» und darin die Datei «cw-interface-test.ino».', 'Stecke den Pro Micro ein. Wähle das Board «SparkFun Pro Micro», das Modell mit 5 V und 16 MHz und den Port.', 'Klicke auf «Hochladen».'])}
-<p><b>Unter Linux</b></p><p>Zum Laden braucht dein Benutzer das Recht, den Anschluss zu verwenden. Fehlt es, meldet die App das, VS Code meldet «Permission denied». Unter Debian und Ubuntu hilft dieser Befehl im Terminal: <span class="mono adresse">sudo usermod -aG dialout $USER</span></p><p>Starte danach den Rechner neu, erst dann gilt das Recht.</p>`;
+<p><b>Unter Linux</b></p><p>Zum Laden braucht dein Benutzer das Recht, den Anschluss zu verwenden. Fehlt es, meldet die App das, VS Code meldet «Permission denied». Unter Debian, Ubuntu und Fedora hilft dieser Befehl im Terminal: <span class="mono adresse">sudo usermod -aG dialout $USER</span></p><p>Unter Arch heisst die Gruppe <span class="mono">uucp</span> statt <span class="mono">dialout</span>. Starte danach den Rechner neu, erst dann gilt das Recht.</p>`;
 
 export const HILFE = {
-  laden: LADEN,
+  laden: LADEN, knopf: KNOPF,
   titel: 'Hilfe', auswahl: 'Themen', suchen: 'Kürzel oder Bedeutung suchen',
   treffer: (k) => (k ? `${k} von ${HILFE.kuerzel.length} Kürzeln` : 'Kein Kürzel gefunden. Versuche ein anderes Wort.'),
   themen: { train: 'Rufzeichen-Training', act: 'SOTA/POTA-Activator', kurz: 'Kürzel', taste: 'Morsetaste anschliessen', check: 'Tasten-Check', app: 'Über Dit2Summit' },
@@ -60,7 +63,7 @@ ${rows([['Referenz nochmals', 'REF? oder REF AGN', 'Zählt als Rückfrage'], ['N
 <h3>Wenn du etwas nicht verstanden hast</h3>${rows([['Wiederholen', '? oder AGN', 'Zählt als Rückfrage'], ['Teil des Rufzeichens', 'DL1?', 'Er ruft nochmals ganz, zählt als Rückfrage'], ['Langsamer', 'QRS', '3 WPM langsamer, kein Abzug']])}
 <h3>Tastatur im Log</h3>${rows([['Nächstes Feld', 'Tab', 'Springt weiter'], ['Speichern', 'Enter', 'Zurück ins erste Feld']])}
 <p>Beim Speichern trägt Dit2Summit die Zeit in UTC selbst ein.</p>
-<h3>Punkte</h3><p>Jedes richtig geloggte QSO gibt bei 18 WPM 100 Punkte, bei tieferem Tempo weniger. Jede Rückfrage gibt 20 % Abzug. Eine erfolgreiche Aktivierung gibt 100 Punkte dazu. Zeit und Punkte erscheinen in der Übersicht, für den Lernplan zählt nur das Rufzeichen-Training.</p>
+<h3>Punkte</h3><p>Jedes richtig geloggte QSO gibt bei 18 WPM 100 Punkte, bei tieferem Tempo weniger. Jede Rückfrage gibt 20 % Abzug. Tastest du den Namen des Chasers richtig, gibt es bei jedem Tempo 10 Extrapunkte, einmal pro richtig geloggtem QSO. Ohne Namen gibt es keinen Abzug. Eine erfolgreiche Aktivierung gibt 100 Punkte dazu. Zeit und Punkte erscheinen in der Übersicht, für den Lernplan zählt nur das Rufzeichen-Training.</p>
 <p>Die Chaser geben in deinem Tempo für das Hören oder bis 3 WPM langsamer. Das Tempo änderst du in den ${settings('ton')}.</p>`,
     taste: `<h2>Morsetaste anschliessen</h2><p>Dein Paddle oder dein Straight Key steckt im Interface, das Interface über USB im Rechner. Es erzeugt Punkte, Striche und den Seitenton selbst, deshalb hörst du deine Taste ohne spürbare Verzögerung.</p>
 ${steps(['Verbinde das Interface über USB mit dem Rechner. Dit2Summit erkennt es von selbst, das Tastensymbol unten in der Seitenleiste wird dann grün. Im schmalen Fenster steht es oben. Ein Klick darauf öffnet die Einstellungen der Morsetaste. Das Zahnrad beim Tastensymbol öffnet alle Einstellungen. Ein zweiter Klick auf dasselbe Symbol oder die Taste Esc schliesst sie wieder.', 'Stecke deine Taste ein. Paddle und Straight Key verwenden dieselbe Buchse, es steckt immer nur eine Taste.', 'Stecke den Kopfhörer am Interface ein. Rufzeichen und Seitenton kommen beide dort heraus, ein Audiokabel vom Rechner brauchst du nicht.', `Wähle in den ${settings('taste')}, welche Taste steckt, und gib unter «Taste testen» ein paar Zeichen.`])}

@@ -24,12 +24,12 @@ Without a Pro Micro, use the simulated interface: run `python3 server.py 8438` a
 
 ## Build
 
-The build scripts run on a Mac. First download Electron 45.8.2 for your system and `SHASUMS256.txt` from the [Electron releases](https://github.com/electron/electron/releases/tag/v45.8.2) into a new folder named `.electron`.
+The build scripts run on a Mac. `linux-paket-bauen.py` also runs on Linux and needs `rsvg-convert` there (package `librsvg2-bin` on Debian and Ubuntu). First download Electron 45.8.2 for your system and `SHASUMS256.txt` from the [Electron releases](https://github.com/electron/electron/releases/tag/v45.8.2) into a new folder named `.electron`.
 
 | Package | Electron file | Command |
 |---|---|---|
 | Mac (Apple silicon) | `electron-v45.8.2-darwin-arm64.zip` | `./mac-app-bauen.command` |
-| Debian (amd64) | `electron-v45.8.2-linux-x64.zip` | `python3 linux-paket-bauen.py x64` |
+| Debian, Ubuntu, Linux Mint (amd64) and `.tar.gz` | `electron-v45.8.2-linux-x64.zip` | `python3 linux-paket-bauen.py x64` |
 | Windows (64-bit, untested) | `electron-v45.8.2-win32-x64.zip` | `python3 windows-paket-bauen.py` |
 
 The result is in `dist/`. More details are in the [technical documentation](../docs/DOKUMENTATION.md) (in German).

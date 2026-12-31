@@ -1,8 +1,8 @@
 import { NOTE } from './decoder.js';
 
-const CC = { VOLUME: 7, WPM: 20, TONE: 21, IAMBIC: 22, SWAP: 23, KEY: 24, BOUNCE_TIP: 117, BOUNCE_RING: 118, VERSION: 119 };
+const CC = { VOLUME: 7, WPM: 20, TONE: 21, IAMBIC: 22, SWAP: 23, KEY: 24, ALIVE: 29, BOUNCE_TIP: 117, BOUNCE_RING: 118, VERSION: 119 };
 /** Fassung der Interface-Software, die der App beiliegt. Gleich wie VERSION in cw-interface-test.ino. */
-export const FIRMWARE = 3;
+export const FIRMWARE = 4;
 const NAMES = /pro micro|arduino|leonardo|cw-trainer/i;
 
 /**
@@ -60,6 +60,7 @@ export class Interface {
     const type = state & 0xf0;
     if (type === 0xb0 && note === CC.VERSION && velocity !== this.version) {
       this.version = velocity;
+      this.alive();
       return this.onStatus(this.status);
     }
     // Nach jedem Tastendruck der längste Unterbruch in Schritten von 0,5 ms
@@ -76,6 +77,15 @@ export class Interface {
     if (on === this.muted) return;
     this.muted = on;
     if (this.output && this.settings) this.output.send([0xb0, CC.VOLUME, on ? 0 : this.settings.sidetone]);
+  }
+
+  /**
+   * Lebenszeichen für die Status-LED, jede Sekunde. Der Wert sagt, wie viele Sekunden es gilt, 0 heisst beendet.
+   * Im Hintergrund drosselt der Browser die Zeitgeber auf einen pro Minute. Ältere Fassungen als 4 bekommen keines:
+   * Dort hielte es einen abgebrochenen Ton am Leben.
+   */
+  alive(seconds = document.hidden ? 100 : 3) {
+    if (this.status === 'verbunden' && this.output && this.version >= 4) this.output.send([0xb0, CC.ALIVE, seconds]);
   }
 
   send() {

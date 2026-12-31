@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Baut dist/dit2summit_<Version>_<amd64|arm64>.deb und ein .tar.gz aus dem heruntergeladenen Electron in .electron/.
 
-Aufruf auf dem Mac: python3 linux-paket-bauen.py x64   (PC)
-                    python3 linux-paket-bauen.py arm64 (Raspberry Pi mit 64-Bit-System)
+Aufruf (Mac oder Linux): python3 linux-paket-bauen.py x64   (PC)
+                         python3 linux-paket-bauen.py arm64 (Raspberry Pi mit 64-Bit-System)
 """
 import hashlib, io, json, os, subprocess, sys, tarfile, tempfile, time, zipfile
 from pathlib import Path
@@ -119,7 +119,10 @@ def ar(members):
 def icon(size):
     with tempfile.TemporaryDirectory() as tmp:
         png = f'{tmp}/icon.png'
-        subprocess.run(['sips', '-s', 'format', 'png', '-z', str(size), str(size), str(HERE / 'icon.svg'), '--out', png], check=True, stdout=subprocess.DEVNULL)
+        svg = str(HERE / 'icon.svg')
+        mac = ['sips', '-s', 'format', 'png', '-z', str(size), str(size), svg, '--out', png]
+        linux = ['rsvg-convert', '-w', str(size), '-h', str(size), svg, '-o', png]  # Paket librsvg2-bin
+        subprocess.run(mac if sys.platform == 'darwin' else linux, check=True, stdout=subprocess.DEVNULL)
         return Path(png).read_bytes()
 
 

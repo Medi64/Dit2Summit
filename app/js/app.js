@@ -101,11 +101,13 @@ function followDelay() {
 /** Reiter «Version». system beschreibt App und Rechner, die Hülle liefert es einmal. */
 let system = null;
 const supportState = () => ({ system, device, delay: allLocal() ? sidetone.delay : null });
-const versionCard = ([title, rows]) => `<section class="karte fest"><h2>${title}</h2>${rows.length ? `<table class="angaben"><tbody>${rows.map(([name, value]) => `<tr><th scope="row">${esc(name)}</th><td>${esc(String(value))}</td></tr>`).join('')}</tbody></table>` : `<p>${T.version.keine}</p>`}</section>`;
+/** Laden der Interface-Software direkt in der Karte «Interface». Unter Windows geht es nur von Hand, dort führt der Knopf zur Anleitung. */
+const flashButton = () => `<div class="knoepfe"><button class="btn" ${window.huelle && !window.huelle.flasher ? 'data-zu="hilfe" data-hilfe="taste" data-ziel="laden"' : 'data-tu="flashen"'}>${T.hilfe.knopf}</button></div><p class="klein" role="status"></p>`;
+const versionCard = ([title, rows], i) => `<section class="karte fest"><h2>${title}</h2>${rows.length ? `<table class="angaben"><tbody>${rows.map(([name, value]) => `<tr><th scope="row">${esc(name)}</th><td>${esc(String(value))}</td></tr>`).join('')}</tbody></table>` : `<p>${T.version.keine}</p>`}${i === 1 ? flashButton() : ''}</section>`;
 function versionCards() {
   const cards = details(T, supportState()).map(versionCard);
   const errors = cards.pop();
-  return `<div class="spalten">${cards.join('')}</div>${errors}`;
+  return `<div class="oben">${cards.splice(0, 3).join('')}</div><div class="spalten">${cards.join('')}</div>${errors}`; // App, Interface und Rechner stehen immer zuoberst
 }
 function showVersion() { const box = $('[data-version]'); if (box) box.innerHTML = versionCards(); }
 async function loadSystem() {
@@ -848,4 +850,10 @@ store.starts++;
 save();
 configure();
 device.connect();
-addEventListener('pagehide', () => { device.configure(s); device.mute(false); }); // Ohne die App macht das Interface den Seitenton wieder selbst.
+// Beim Beenden kommt nach «pagehide» noch «visibilitychange». Danach darf kein Lebenszeichen mehr hinaus, sonst bliebe die Status-LED an.
+let ended = false;
+const alive = () => { if (!ended) device.alive(); };
+setInterval(alive, 1000);
+document.addEventListener('visibilitychange', alive);
+addEventListener('pageshow', () => { ended = false; }); // im Browser mit «Zurück» wieder da
+addEventListener('pagehide', () => { ended = true; device.configure(s); device.mute(false); device.alive(0); }); // Ohne die App macht das Interface den Seitenton wieder selbst.

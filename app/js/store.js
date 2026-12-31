@@ -7,7 +7,7 @@ const systemLanguage = () => /^(de|fr)\b/i.exec(navigator.language)?.[1].toLower
 const DEFAULTS = {
   settings: { // wpm: Tempo beim Hören, keyWpm: Tempo beim Geben
     language: 'de', style: 'topo', theme: 'system', goats: 'an', // Berggeissen nach dem Training
-    wpm: 15, keyWpm: 15, hz: 600, extraGap: 0, output: 'interface', sidetone: 5, callVolume: 5, coupled: false,
+    wpm: 15, keyWpm: 15, hz: 650, extraGap: 0, output: 'interface', sidetone: 5, callVolume: 5, coupled: false,
     key: 'paddle', iambic: 'B', swap: false,
     source: 'generiert', qsb: 'ohne', qrm: 'ohne', qrn: 'ohne', repetitions: 4, wait: 2, notes: 'feld', callKey: 'paddle', // Taste der Gegenstation
   },

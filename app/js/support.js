@@ -54,11 +54,11 @@ export function details(t, { system, device, delay }) {
       [e.sprache, w[s.language]],
       [t.darstellung, `${w[s.style]}, ${w[s.theme]}`],
     ]],
-    [x.rechner, system ? [[x.system, system.os], [x.prozessor, `${system.cpu} (${system.arch})`]] : [[x.browser, navigator.userAgent]]],
     [x.interface, [
       [x.verbindung, x.status[device.status]],
       ...(connected ? [[x.software, x.stand(device.version, FIRMWARE)], [x.usb, device.input?.name || '?']] : []),
     ]],
+    [x.rechner, system ? [[x.system, system.os], [x.prozessor, `${system.cpu} (${system.arch})`]] : [[x.browser, navigator.userAgent]]],
     [e.gruppen.taste, [
       [e.steckt, w[s.key]],
       ...(paddle ? [[e.modus, w[s.iambic]], [e.tausch, w[s.swap]]] : []),

@@ -197,6 +197,33 @@ FAST_INLINE int16_t sineTimes(uint16_t at, uint8_t amp) {
 #endif
 }
 
+// Status LED. Bright in time with the key, otherwise dim while the app is connected, or blinking
+// slowly without the app. It never shows callsigns from the computer, or you could read them off.
+struct StatusLight {
+  enum : uint8_t { OFF, STEADY, BLINK, BRIGHT };
+  static const uint16_t HALF = 500 * TICKS_PER_MS;  // one second per blink
+  uint16_t left = 2 * HALF;                         // lit in the first half
+  uint8_t level = OFF;
+
+  // Once per tick. true if the brightness changes.
+  bool update(bool tone, bool connected) {
+    uint8_t next;
+    if (tone) {
+      next = BRIGHT;
+      left = 4 * HALF;  // dark for one second afterwards, or the blinking would look like a character
+    } else if (connected) {
+      next = STEADY;
+      left = 2 * HALF;
+    } else {
+      next = left > HALF && left <= 2 * HALF ? BLINK : OFF;
+      if (--left == 0) left = 2 * HALF;
+    }
+    if (next == level) return false;
+    level = next;
+    return true;
+  }
+};
+
 // One voice for tones sent by the app: callsigns and interfering stations.
 struct Voice {
   volatile uint16_t step = 0;  // pitch
