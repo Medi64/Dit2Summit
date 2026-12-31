@@ -75,7 +75,7 @@ You choose the matching “Sound output” in the app’s settings.
 
 - **Mac:** macOS Golden Gate 27.3.1 on a Mac mini M6. Macs with an Intel processor are **not supported**.
 - **Linux:** Debian 13 on older PCs with Intel processors (version 0.6.9 on one of them)
-- **Windows:** untested. Nobody has started the app on a Windows PC yet. If you want to try it, there is an [untested package](#windows-64-bit-untested).
+- **Windows:** only a start test. Version 0.6.9 starts and shows its window on Windows Server 2022 and 2025, on computers provided by GitHub. Morse key, interface and sound are untested, and nobody has tried the app on a normal Windows PC yet. If you want to be the first, there is a [package](#windows-64-bit-untested).
 
 ## Building the interface
 
@@ -177,7 +177,7 @@ sudo usermod -aG dialout $USER
 
 ### Windows (64-bit, untested)
 
-> **This package is untested.** It was built on a Mac and has never been started on a Windows PC. Sound, delay and the interface may not work.
+> **This package is untested.** It was built on a Mac. The app starts on Windows Server, but nobody has tried it on a normal Windows PC yet. Sound, delay and the interface may not work.
 
 1. Download `Dit2Summit-0.6.9-windows-x64.zip`, right-click it and choose **Extract All**.
 2. Start `Dit2Summit.exe` in the new folder. The app is not signed, so Windows may warn you with “Windows protected your PC”. If you trust this download, click **More info** and then **Run anyway**. If you are not comfortable with that, do not start the app.
@@ -262,7 +262,7 @@ To remove the app, move it to the Trash on the Mac, run `sudo apt remove dit2sum
 
 ## Feedback
 
-Did something not work, or do you have an idea? Please [open an issue](https://github.com/Medi64/Dit2Summit/issues/new). You need a free GitHub account for that. Reports from Windows are especially welcome, because nobody has tested the app there yet.
+Did something not work, or do you have an idea? Please [open an issue](https://github.com/Medi64/Dit2Summit/issues/new). You need a free GitHub account for that. Reports from Windows are especially welcome, because nobody has tried the app on a normal Windows PC yet.
 
 For a problem, please describe what you did and what happened. In the app, open **Settings > Version**, click **Copy details** and paste the text into your report. It contains the app version, your operating system, your settings and recent errors. Your name, your callsign and your practice data are not included. If the app does not start, tell us your operating system and the version you downloaded.
 
