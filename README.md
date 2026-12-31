@@ -75,8 +75,8 @@ You choose the matching “Sound output” in the app’s settings.
 ### Tested on
 
 - **Mac:** macOS Golden Gate 27.3.1 on a Mac mini M6. Macs with an Intel processor are **not supported**.
-- **Linux:** Debian 13 on older PCs with Intel processors (version 0.6.9 on one of them, not yet tried with 0.6.13). On Ubuntu 24.04 and 26.04, Linux Mint 22.3, Fedora 45 and Arch, only a start test on computers provided by GitHub: version 0.6.9 installs, starts and shows its window. Mint, Fedora and Arch ran as containers there. Morse key, interface and sound are untested on these systems.
-- **Windows:** only a start test. Version 0.6.9 starts and shows its window on Windows Server 2022 and 2025, on computers provided by GitHub. Morse key, interface and sound are untested, and nobody has tried the app on a normal Windows PC yet. If you want to be the first, there is a [package](#windows-64-bit-untested).
+- **Linux:** Debian 13 on older PCs with Intel processors (version 0.6.9 on one of them, not yet tried with 0.6.13). On Ubuntu 24.04 and 26.04, Linux Mint 22.3, Fedora 45 and Arch, only a start test on computers provided by GitHub: version 0.6.13 installs, starts and shows its window. Mint, Fedora and Arch ran as containers there. Morse key, interface and sound are untested on these systems.
+- **Windows:** only a start test. Version 0.6.13 starts and shows its window on Windows Server 2022 and 2025, on computers provided by GitHub. Morse key, interface and sound are untested, and nobody has tried the app on a normal Windows PC yet. If you want to be the first, there is a [package](#windows-64-bit-untested).
 
 ## Building the interface
 
