@@ -112,22 +112,6 @@ This version adds low-pass filters for a softer tone. It is designed for headpho
 
 ![Schematic of the high-end version](images/interface-high-end.png)
 
-| Quantity | Part | In the schematic |
-|---|---|---|
-| 1 | MCP6002 op amp, DIP-8 | U1 |
-| 1 | 10 Ω resistor | R9 |
-| 2 | 47 Ω resistor | R12, R13 |
-| 1 | 220 Ω resistor | R1 |
-| 4 | 10 kΩ resistor | R2, R3, R4, R8 |
-| 1 | 100 kΩ resistor | R5 |
-| 1 | 10 kΩ trimmer, linear | RV1 |
-| 1 | 10 nF capacitor | C2 |
-| 3 | 100 nF capacitor | C1, C3, C7 |
-| 1 | 10 µF electrolytic capacitor, 16 V | C4 |
-| 2 | 100 µF electrolytic capacitor, 16 V | C5, C6 |
-
-C8 (10 nF) is optional. Leave it out at first. It makes the band noise duller and quieter.
-
 ## Installation
 
 Download the files from the [Releases](https://github.com/Medi64/Dit2Summit/releases) page.
