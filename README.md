@@ -55,8 +55,8 @@ Your key plugs into a small interface with an Arduino Pro Micro. A USB cable con
 
 You choose the matching “Sound output” in the app’s settings.
 
-- **Into the interface (recommended):** the best choice for sending. The interface makes the sidetone itself, so you hear your key without noticeable delay, even on a slow computer. Callsigns come from there too. In the app: “Interface”.
-- **Into the computer:** the simpler build, because you can leave out the headphone socket and its circuit. The sidetone comes slightly later, and on slower computers sometimes much later. The app shows the estimated delay. If it disturbs you when sending, use the interface. In the app: “Computer”.
+- **Into the interface (recommended):** the best choice for sending. The interface makes the sidetone itself, so you hear your key without noticeable delay, even on a slow computer. Callsigns come from there too.
+- **Into the computer:** the simpler build, because you can leave out the headphone socket and its circuit. The sidetone comes slightly later, and on slower computers sometimes much later. The app shows the estimated delay. If it disturbs you when sending, use the interface.
 
 **Use wired headphones.** Bluetooth is not recommended, because its delay is too long for sending.
 
