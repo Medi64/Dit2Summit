@@ -80,10 +80,10 @@ test('Verstehen: Schlüsselteile in beliebiger Reihenfolge, auch mit falschen Ab
   for (const t of ['R 5NN 73 BK', 'GA UR 559 BK', 'R5NN BK', '599BK']) assert.ok(!u(t).otherCall, t);
   assert.ok(u('CQ SOTA DE HB9ABC/P K').cq && !u('CQ SOTA DE HB9ABC/P K').otherCall);
   assert.ok(u('QRS PSE').qrs && u('QRT').qrt);
-  assert.ok(u('S52NX GA').otherCall && !u('S52NX GA').report);
+  assert.ok(u('S52NNN GA').otherCall && !u('S52NNN GA').report);
   assert.ok(u('59NC GA UR 559').otherCall && u('59NC GA UR 559').report === '559' && u('59NBK').report === '599');
-  assert.ok(!understand('DL1CQA 559', 'HB9ABC/P', 'DL1CQA').cq);
-  assert.ok(!understand('DL1AGN 559', 'HB9ABC/P', 'DL1AGN').query);
+  assert.ok(!understand('XX1CQA 559', 'HB9ABC/P', 'XX1CQA').cq);
+  assert.ok(!understand('XX1AGN 559', 'HB9ABC/P', 'XX1AGN').query);
 });
 
 test('Ganzes QSO nach 8.1, der Chaser hält sich an Tempo und Regeln', () => {
@@ -126,7 +126,7 @@ test('Falsches Rufzeichen vor dem Rapport: Der Chaser wiederholt nur seines, bis
     const call = talk('CQ SOTA DE HB9ABC/P K');
     const changed = call.slice(0, -1) + (call.endsWith('X') ? 'Q' : 'X');
     for (const wrong of ['OK9ZZZ', changed, [...changed].join('  '), call.slice(1, -1)]) {
-      if (/^[1-5][1-9N]N$/.test(wrong)) continue; // 54N aus S54NV oder 1NN aus F1NNF ist von einem Rapport nicht zu unterscheiden
+      if (/^[1-5][1-9N]N$/.test(wrong)) continue; // Ein Rest wie 54N oder 1NN ist von einem Rapport nicht zu unterscheiden
       assert.equal(talk(`${wrong} GA UR 559 559 BK`), call, `${call}: ${a.text}`);
       assert.equal(a.stage, 'gerufen');
       assert.equal(a.qsos[0].given, null);
@@ -201,7 +201,7 @@ test('Auswertung: Fehler werden benannt, nur richtige QSOs zählen', () => {
   const q = (call, given, received, queries = 0) => ({ call, given, received, queries });
   const qsos = [q('DL1XYZ', '559', '579'), q('OE5ABC', '559', '599'), q('F6ABC', '559', '559', 1), q('SP9ABC', '599', '579'), q('G4XYZ', '559', '559'), q('I1ABC', null, null)];
   const e = (call, given, received) => ({ call, given, received });
-  const log = [e('DL1XYZ', '559', '579'), e('OE5ABK', '559', '599'), e('F6ABC', '559', '559'), e('SP9ABC', '5NN', '559'), e('DL1XYZ', '559', '579'), e('I1ABC', '559', '559')];
+  const log = [e('DL1XYZ', '559', '579'), e('OE5ABD', '559', '599'), e('F6ABC', '559', '559'), e('SP9ABC', '5NN', '559'), e('DL1XYZ', '559', '579'), e('I1ABC', '559', '559')];
   const r = evaluate({ log, qsos, wpm: 15, program: 'SOTA' });
   assert.deepEqual(r.entries.map((x) => x.errors.join()), ['', 'ruf', '', 'emp', 'doppelt', 'keins']);
   assert.deepEqual(r.entries.map((x) => x.points), [83, 0, 67, 0, 0, 0]);
@@ -385,23 +385,23 @@ test('Pile-up: alle rufen, einer wird ausgewählt, die anderen warten', () => {
 test('Pile-up: Teil eines Rufzeichens, «?» und keine Übereinstimmung', () => {
   const { a, talk, give, run, sent } = setup({ pileup: '4' });
   talk('CQ SOTA DE HB9ABC/P K');
-  const crowd = ['DL1XYZ', 'OK2AB', 'F5MNO', 'DL7QRS'];
+  const crowd = ['DL1XYZ', 'OK2ABC', 'F5DEF', 'DL7ABC'];
   a.crowd.forEach((c, i) => { c.call = crowd[i]; });
-  assert.deepEqual(calls(talk('DL?')).sort(), ['DL1XYZ', 'DL7QRS']);
+  assert.deepEqual(calls(talk('DL?')).sort(), ['DL1XYZ', 'DL7ABC']);
   assert.equal(a.qsos.length, 0);
   assert.equal(talk('?').length, 4);
   assert.deepEqual(calls(talk('?XYZ')), ['DL1XYZ']);
   assert.equal(a.qsos.length, 1);
-  assert.deepEqual(calls(talk('OK2?')), ['OK2AB']);
-  assert.deepEqual(a.qsos.map((q) => q.call), ['OK2AB']);
+  assert.deepEqual(calls(talk('OK2?')), ['OK2ABC']);
+  assert.deepEqual(a.qsos.map((q) => q.call), ['OK2ABC']);
   const before = sent.length;
   give('W7?');
   run(3000);
   assert.equal(sent.length, before);
   assert.ok(a.nobody);
   run(20000);
-  assert.ok(talk('F5MNO UR 5NN BK')[0].text.length > 0);
-  assert.equal(a.qsos.at(-1).call, 'F5MNO');
+  assert.ok(talk('F5DEF UR 5NN BK')[0].text.length > 0);
+  assert.equal(a.qsos.at(-1).call, 'F5DEF');
 });
 
 test('Pile-up verstummt beim ersten Tastendruck, die Eingabe zählt von Anfang an', () => {
@@ -455,7 +455,7 @@ function s2s(options = {}) {
 const OWN = 'REF DL/AL 001 DL/AL 001';
 
 test('Referenzen: Format und Land passen zum Rufzeichen', () => {
-  for (const [call, sota, pota] of [['HB9ABC', /^HB\/[A-Z]{2}-\d{3}$/, /^CH-\d{4}$/], ['DK2AB', /^DL\//, /^DE-/], ['OE5ABC', /^OE\//, /^AT-/], ['GM4ABC', /^GM\//, /^GB-/], ['IZ3XY', /^I\//, /^IT-/], ['S52AB', /^S5\//, /^SI-/], ['K1ABC', null, /^US-\d{4}$/]]) {
+  for (const [call, sota, pota] of [['HB9ABC', /^HB\/[A-Z]{2}-\d{3}$/, /^CH-\d{4}$/], ['DK2ABC', /^DL\//, /^DE-/], ['OE5ABC', /^OE\//, /^AT-/], ['GM4ABC', /^GM\//, /^GB-/], ['IZ3XYZ', /^I\//, /^IT-/], ['S52ABC', /^S5\//, /^SI-/], ['K1ABC', null, /^US-\d{4}$/]]) {
     for (let i = 0; i < 50; i++) {
       const a = referenceFor(call, 'SOTA'), b = referenceFor(call, 'POTA');
       if (sota) { assert.match(a, sota); assert.equal(parseReference(a).program, 'SOTA'); } else assert.equal(a, null);

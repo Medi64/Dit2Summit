@@ -81,7 +81,7 @@ export function understand(text, own, chaser = '', name = '', refs = null) {
   if (name) rest = rest.replace(loose(morseName(name)), ' ');
   const named = rest !== unnamed;
   const all = rest;
-  // Ein fremdes Rufzeichen wie S52NX enthält zufällig einen Rapport (52N). Es zählt nur als Rufzeichen.
+  // Ein fremdes Rufzeichen wie S52NNN enthält zufällig einen Rapport (52N). Es zählt nur als Rufzeichen.
   let otherCall = false;
   rest = rest.replace(/\S+/g, (w) => {
     if (!(CALL.test(w) || /^[1-5][1-9]N[A-Z]{1,3}$/.test(w)) || ONLY_REPORT.test(w)) return w;

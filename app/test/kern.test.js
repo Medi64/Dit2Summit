@@ -74,7 +74,7 @@ test('Punkte nach der Formel', () => {
 
 test('Falsch, dann richtig: eine Wiederholung', () => {
   const { session, run, send, log } = setup(['DL1ABC', 'X']);
-  session.start(); run(1001); send('DL1ABK'); run(600);
+  session.start(); run(1001); send('DL1ABD'); run(600);
   assert.equal(session.phase, 'falsch');
   run(3000 + 1001); assert.equal(session.phase, 'geben');
   send('DL1ABC'); run(600);
@@ -128,7 +128,7 @@ test('Geben während der Ausgabe zählt nicht', () => {
 test('Rufzeichen: gültig und im Block ohne Wiederholung', () => {
   for (let i = 0; i < 5000; i++) assert.match(generateCallsign(), /^[A-Z0-9]{1,2}\d[A-Z]{2,3}(\/P)?$|^(S5|E7|9A|4X)\d[A-Z]{2,3}(\/P)?$/);
   assert.equal(new Set(buildBlock(20)).size, 20);
-  assert.equal(buildBlock(20, ['HB9A', 'DL1B']).length, 20);
+  assert.equal(buildBlock(20, ['HB9ABC', 'DL1XYZ']).length, 20);
 });
 
 test('ADIF: Rufzeichen einmal, gross geschrieben, Unbrauchbares weggelassen', () => {
@@ -285,11 +285,11 @@ test('Nach dem Rufzeichen kurz Ruhe: Tasten zählt erst danach, auch nach einer 
 });
 
 test('Fehlversuche werden festgehalten, auch beim abgebrochenen Rufzeichen', () => {
-  const { session, run, send, log } = setup(['SP9UOP', 'DL1ABC'], { maxRepetitions: 9 });
-  session.start(); run(1001); send('HB9UOP'); run(600);
+  const { session, run, send, log } = setup(['SP9XYZ', 'DL1ABC'], { maxRepetitions: 9 });
+  session.start(); run(1001); send('HB9XYZ'); run(600);
   assert.equal(session.phase, 'falsch');
-  run(3000 + 1001); send('SP9UOP'); run(600 + 1700 + 1001);
-  assert.deepEqual(session.results[0].tries.map((t) => [t.reason, t.given]), [['zeichen', 'HB9UOP']]);
+  run(3000 + 1001); send('SP9XYZ'); run(600 + 1700 + 1001);
+  assert.deepEqual(session.results[0].tries.map((t) => [t.reason, t.given]), [['zeichen', 'HB9XYZ']]);
   send('DL1ABD'); run(600); session.end(false);
   assert.deepEqual([log.end.open.call, log.end.open.tries.map((t) => t.given)], ['DL1ABC', ['DL1ABD']]);
 });
@@ -317,22 +317,22 @@ test('Zusammengelaufene Zeichen gelten als zu knapper Abstand, nicht als passend
 
 test('Eine Pause mitten im Rufzeichen beendet die Antwort nicht, sie gilt als zu weiter Abstand', () => {
   const dit = ditMs(15);
-  const { session, run, send } = setup(['GM1AGX', 'X']);
+  const { session, run, send } = setup(['GM1XYZ', 'X']);
   session.start(); run(1001);
   send('GM'); run(8 * dit); // zusammen rund 10 Punktlängen Pause
   assert.equal(session.phase, 'geben', 'wartet auf den Rest');
-  send('1AGX'); run(900);
+  send('1XYZ'); run(900);
   assert.equal(session.phase, 'falsch');
   assert.equal(session.reason, 'timing');
-  assert.equal(session.tries[0].given, 'GM1AGX');
+  assert.equal(session.tries[0].given, 'GM1XYZ');
   assert.equal(session.tries[0].timing[2], 'weit');
   assert.ok(session.tries[0].gaps[2] > 9);
 });
 
 test('Hört das Geben mitten im Rufzeichen auf, endet die Antwort nach drei Wortabständen, nach einem falschen Zeichen nach einem', () => {
   const dit = ditMs(15);
-  for (const [text, dits] of [['GM', 21], ['GN', 7], ['GM1AGX', 7]]) {
-    const { session, run, send } = setup(['GM1AGX', 'X']);
+  for (const [text, dits] of [['GM', 21], ['GN', 7], ['GM1XYZ', 7]]) {
+    const { session, run, send } = setup(['GM1XYZ', 'X']);
     session.start(); run(1001);
     send(text); run((dits - 4) * dit);
     assert.equal(session.phase, 'geben', text);
