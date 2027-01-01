@@ -96,13 +96,6 @@ Unplug the USB cable while you wire the interface. Do not connect active speaker
 
 ### Budget version
 
-You need a 1 kΩ resistor and a 10 µF electrolytic capacitor (16 V).
-
-| Headphone socket | Pro Micro |
-|---|---|
-| Tip and ring together | Pin 9, through **the resistor and the capacitor in series** |
-| Sleeve | GND |
-
 The resistor protects the pin and limits the volume, so never leave it out. The capacitor keeps DC voltage away from the headphones. Its plus side faces the resistor, its minus side faces the headphones.
 
 ![Wiring diagram of the budget version](images/wiring.svg)
