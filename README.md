@@ -128,7 +128,7 @@ This version adds low-pass filters for a softer tone. It is designed for headpho
 
 C8 (10 nF) is optional. Leave it out at first. It makes the band noise duller and quieter.
 
-Expected voltages against GND, with no sound playing:
+Check these voltages against GND before you plug in your headphones, with no sound playing:
 
 | Where | Voltage |
 |---|---|
