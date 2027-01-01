@@ -45,6 +45,10 @@ https://github.com/user-attachments/assets/32486b64-3aa6-4dbc-ae79-851cb7f4313a
 
 ![Activator with radio and log](images/activator.png)
 
+**Activator settings:** before you start, you choose your summit or park, the band conditions and how the chasers behave.
+
+![Activator settings with location, band conditions and chasers](images/activator-setup.png)
+
 ## How it fits together
 
 ![The Morse key connects to the Arduino Pro Micro, which connects to the computer by USB. Wired headphones plug into either the Arduino or the computer.](images/setup.svg)
