@@ -100,7 +100,7 @@ Unplug the USB cable while you wire the interface. Do not connect active speaker
 
 ### Budget version
 
-The resistor protects the pin and limits the volume, so never leave it out. The capacitor keeps DC voltage away from the headphones. Its plus side faces the resistor, its minus side faces the headphones.
+The resistor protects the pin and limits the volume, so never leave it out. The capacitor keeps DC voltage away from the headphones.
 
 ![Wiring diagram of the budget version](images/wiring.svg)
 
