@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Wiring diagram: key socket and headphone socket on the Pro Micro">
 <rect width="960" height="660" fill="#fff"/>
-<text x="60" y="48" font-size="24" font-weight="700" fill="#222">Pro Micro connections (budget version)</text>
-<text x="60" y="74" font-size="15" fill="#555">Top view, USB socket at the top</text>
 <rect x="620" y="22" width="200" height="40" rx="6" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="720" y="47" font-size="15" text-anchor="middle" fill="#222">Computer (USB MIDI)</text>
 <path d="M720 62V96" fill="none" stroke="#6b7280" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="620" y="118" width="200" height="438" rx="8" fill="#1e4b7a"/>
