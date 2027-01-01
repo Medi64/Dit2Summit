@@ -107,8 +107,6 @@ The resistor protects the pin and limits the volume, so never leave it out. The 
 
 ![Wiring diagram of the budget version](images/wiring.svg)
 
-![Schematic of the budget version](images/interface-budget.png)
-
 ### High-end version
 
 This version filters the sound and drives the headphones with an amplifier. It is designed for headphones from 16 to 600 Ω. The values come from the design and a simulation, so check the voltages before you plug in your headphones. In the simulation, the tone with 16 to 32 Ω headphones stays clean only up to about the middle of the trimmer. Turn the trimmer down before you start.
