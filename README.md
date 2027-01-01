@@ -69,7 +69,7 @@ You choose the matching “Sound output” in the app’s settings.
 - A USB data cable (a cable that only charges will not work)
 - A 3.5 mm stereo socket (TRS) for the key
 - For headphones on the interface: a second socket of the same kind, and the parts for one of the two headphone circuits below
-- Optional: an LED and a 1 kΩ resistor, as a [status light](#status-led-optional-both-versions)
+- Optional: an LED and a 1 kΩ resistor, as a status light
 - A paddle or straight key, and wired headphones
 
 ### Tested on
@@ -93,23 +93,6 @@ The key is wired the same way in both versions. Only the headphone circuit diffe
 If this is your first build, start with the budget version.
 
 Unplug the USB cable while you wire the interface. Do not connect active speakers or a radio to either version. Start with a low volume before you put the headphones on.
-
-### Key socket (both versions)
-
-| Key socket | Pro Micro |
-|---|---|
-| Tip: dit, or straight key | Pin 2 |
-| Ring: dah | Pin 3 |
-| Sleeve | GND |
-
-### Status LED (optional, both versions)
-
-The LED shows whether the interface is ready. Without the app it blinks once per second, with the app it glows dimly, and it lights up brightly while you send. Everything works without it too.
-
-| LED | Pro Micro |
-|---|---|
-| Long leg | Pin 6, through **a 1 kΩ resistor** |
-| Short leg | GND |
 
 ### Budget version
 
