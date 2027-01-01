@@ -128,15 +128,6 @@ This version adds low-pass filters for a softer tone. It is designed for headpho
 
 C8 (10 nF) is optional. Leave it out at first. It makes the band noise duller and quieter.
 
-Check these voltages against GND before you plug in your headphones, with no sound playing:
-
-| Where | Voltage |
-|---|---|
-| Supply after R9 | 4.9 to 5.0 V |
-| U1 pin 7 | 2.5 V |
-| U1 pin 1 | 2.5 V |
-| Tip and ring of the headphone socket | 0 V |
-
 ## Installation
 
 Download the files from the [Releases](https://github.com/Medi64/Dit2Summit/releases) page.
