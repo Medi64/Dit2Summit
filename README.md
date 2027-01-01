@@ -41,13 +41,13 @@ https://github.com/user-attachments/assets/32486b64-3aa6-4dbc-ae79-851cb7f4313a
 
 ![Callsign training with a correct answer](images/training.png)
 
-**Activator:** you make contact on the left and enter it in the log on the right.
-
-![Activator with radio and log](images/activator.png)
-
 **Activator settings:** before you start, you choose your summit or park, the band conditions and how the chasers behave.
 
 ![Activator settings with location, band conditions and chasers](images/activator-setup.png)
+
+**Activator:** you make contact on the left and enter it in the log on the right.
+
+![Activator with radio and log](images/activator.png)
 
 ## How it fits together
 
