@@ -49,11 +49,13 @@
 <circle cx="804" cy="524" r="8" fill="#9ca3af" stroke="#fff" stroke-width="2"/><text x="788" y="529" font-size="15" text-anchor="end" fill="#9fb6cf">10</text>
 <text x="836" y="342" font-size="14" fill="#555">Right side</text><text x="836" y="361" font-size="14" fill="#555">not used</text>
 <text x="60" y="180" font-size="17" font-weight="700" fill="#222">Key socket 3.5 mm (TRS)</text><rect x="60" y="192" width="240" height="172" rx="8" fill="#f9fafb" stroke="#555" stroke-width="1.5"/>
+<g transform="translate(6 153)" stroke="#1b7f45" fill="#1b7f45" stroke-width="6" stroke-linecap="round"><path d="M85 138H195"/><path d="M92 112L186 92"/><path d="M147 104L134 136H160z" stroke-width="2"/><path d="M98 111V124"/><rect x="78" y="88" width="34" height="14" rx="7" stroke-width="0"/></g>
 <text x="76" y="352" font-size="13" fill="#555">for paddle or straight key</text>
 <circle cx="300" cy="218" r="7" fill="#222" stroke="#fff" stroke-width="2"/><text x="284" y="223" font-size="15" text-anchor="end" fill="#222">Sleeve</text>
 <circle cx="300" cy="286" r="7" fill="#1f5fbf" stroke="#fff" stroke-width="2"/><text x="284" y="291" font-size="15" text-anchor="end" fill="#222">Tip</text>
 <circle cx="300" cy="320" r="7" fill="#c2410c" stroke="#fff" stroke-width="2"/><text x="284" y="325" font-size="15" text-anchor="end" fill="#222">Ring</text>
 <text x="60" y="402" font-size="17" font-weight="700" fill="#222">Headphone socket 3.5 mm (TRS)</text><rect x="60" y="414" width="240" height="154" rx="8" fill="#f9fafb" stroke="#555" stroke-width="1.5"/>
+<g transform="translate(-608.8 -128.4) scale(1.8)"><path d="M396 346V338a20 20 0 0 1 40 0V346" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><rect x="391" y="340" width="10" height="18" rx="4" fill="#333"/><rect x="431" y="340" width="10" height="18" rx="4" fill="#333"/></g>
 <text x="76" y="556" font-size="13" fill="#555">Sidetone and callsigns</text>
 <circle cx="300" cy="440" r="7" fill="#222" stroke="#fff" stroke-width="2"/><text x="284" y="445" font-size="15" text-anchor="end" fill="#222">Sleeve</text>
 <circle cx="300" cy="486" r="7" fill="#15803d" stroke="#fff" stroke-width="2"/><text x="284" y="491" font-size="15" text-anchor="end" fill="#222">Tip, left</text>
